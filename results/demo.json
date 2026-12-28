@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "task": "demo",
+  "environment": {
+    "python": "3.11.7",
+    "numpy": "1.26.4",
+    "system": "Windows",
+    "machine": "AMD64",
+    "cpu_logical": 16,
+    "threads_env": 1,
+    "seed": 17
+  },
+  "data": {
+    "numerics": {
+      "analytic_gradient": 0.5154701596562623,
+      "absolute_error_by_step": {
+        "0.01": 1.176836406102666e-14,
+        "1e-05": 1.1423528789578086e-11,
+        "1e-09": 4.861634494979228e-08,
+        "1e-13": 0.00032667623018967085
+      },
+      "float32_weight_bytes": 1024,
+      "int8": {
+        "tensor": {
+          "weight_max_error": 0.3914010524749756,
+          "logit_mae": 0.8934493660926819,
+          "changed_argmax_of_128": 25,
+          "quantized_bytes": 260
+        },
+        "channel": {
+          "weight_max_error": 0.3900099992752075,
+          "logit_mae": 0.1506572961807251,
+          "changed_argmax_of_128": 5,
+          "quantized_bytes": 288
+        }
+      }
+    },
+    "model": {
+      "positions": 11,
+      "chunk": 3,
+      "block": 4,
+      "max_abs": 1.1920928955078125e-06,
+      "logical_bytes": 2816,
+      "physical_bytes": 3072,
+      "free_after": 3
+    },
+    "replays": [
+      {
+        "chunk": 6,
+        "first_turn": {
+          "A": 2,
+          "B": 3
+        },
+        "finish": 4,
+        "total_work": 16,
+        "peak_pages": 4
+      },
+      {
+        "chunk": 3,
+        "first_turn": {
+          "A": 4,
+          "B": 1
+        },
+        "finish": 5,
+        "total_work": 16,
+        "peak_pages": 4
+      }
+    ]
+  }
+}

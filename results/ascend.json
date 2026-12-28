@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task": "source",
+  "environment": {
+    "python": "3.11.7",
+    "numpy": "1.26.4",
+    "system": "Windows",
+    "machine": "AMD64",
+    "cpu_logical": 16,
+    "threads_env": 1,
+    "seed": 17
+  },
+  "data": {
+    "evidence": "static source map only",
+    "found": [
+      {
+        "file": "vllm_ascend/worker/model_runner_v1.py",
+        "symbol": "NPUModelRunner._prepare_inputs",
+        "start": 851,
+        "end": 1286,
+        "file_sha256": "41e26cc1d368f0184aa85cef361ebf69693a9d332da8e5a9f284645e7141ddea"
+      },
+      {
+        "file": "vllm_ascend/worker/model_runner_v1.py",
+        "symbol": "NPUModelRunner.execute_model",
+        "start": 1778,
+        "end": 2203,
+        "file_sha256": "41e26cc1d368f0184aa85cef361ebf69693a9d332da8e5a9f284645e7141ddea"
+      },
+      {
+        "file": "vllm_ascend/attention/attention_v1.py",
+        "symbol": "AscendAttentionBackendImpl.forward",
+        "start": 1677,
+        "end": 1741,
+        "file_sha256": "6b317c97e3a708750bd98df58e99d23a656c25d8b0e24e42710d80793755d1eb"
+      },
+      {
+        "file": "vllm_ascend/attention/attention_v1.py",
+        "symbol": "AscendAttentionBackendImpl.forward_impl",
+        "start": 1654,
+        "end": 1675,
+        "file_sha256": "6b317c97e3a708750bd98df58e99d23a656c25d8b0e24e42710d80793755d1eb"
+      }
+    ],
+    "missing": []
+  }
+}

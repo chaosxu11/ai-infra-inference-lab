@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "task": "wire",
+  "environment": {
+    "python": "3.11.7",
+    "numpy": "1.26.4",
+    "system": "Windows",
+    "machine": "AMD64",
+    "cpu_logical": 16,
+    "threads_env": 1,
+    "seed": 17
+  },
+  "data": {
+    "address": "127.0.0.1",
+    "reads": 81,
+    "events": 6,
+    "tokens": [
+      27,
+      28,
+      56,
+      13
+    ],
+    "status": "ok",
+    "pages_after": 0
+  }
+}
