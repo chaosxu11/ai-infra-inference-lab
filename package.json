@@ -1,0 +1,15 @@
+{
+  "name": "ai-infra-inference-lab-reader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Optional offline handbook builder",
+  "scripts": {
+    "build:reader": "node tools/build-reader.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "marked": "17.0.5"
+  }
+}
