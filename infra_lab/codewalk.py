@@ -34,6 +34,11 @@ CORE = {
     ],
 }
 ASCEND = {
+    "vllm_ascend/worker/v2/model_runner.py": [
+        "NPUModelRunner.prepare_inputs",
+        "NPUModelRunner._prepare_inputs_impl",
+        "NPUModelRunner.execute_model",
+    ],
     "vllm_ascend/worker/model_runner_v1.py": [
         "NPUModelRunner._prepare_inputs",
         "NPUModelRunner.execute_model",
@@ -86,4 +91,7 @@ def scan(root: Path, targets=CORE) -> dict:
                 )
     if not result:
         raise ValueError("no known symbols, check the root, branch or Python parser version")
-    return {"evidence": "static source map only", "found": result, "missing": missing}
+    # The Ascend runner changed paths and method names across releases.
+    found_names = {row["symbol"] for row in result}
+    absent = list(dict.fromkeys(name for name in missing if name not in found_names))
+    return {"evidence": "static source map only", "found": result, "missing": absent}

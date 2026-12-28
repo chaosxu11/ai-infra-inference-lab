@@ -61,7 +61,7 @@ th,td{padding:12px 14px;vertical-align:top}th{color:#1a413e;background:#e3efea;f
 .studyNote .head{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
 .studyNote select,.studyNote textarea,.slo select{font:inherit;font-size:14px;color:var(--copy);border:1px solid #bfd4cc;background:white;border-radius:7px;padding:7px 12px;max-width:100%}
 .studyNote textarea{width:100%;resize:vertical;min-height:86px;line-height:1.65}
-.studyNote .tip{font-size:13px;color:var(--muted)}.booknav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 28px}
+.studyNote .tip{font-size:13px;color:var(--muted)}.booknav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0 0 28px}
 .booknav .btn{padding:9px 3px;font-size:14px}.booknav .selected{border-color:var(--green)}
 .slo{margin:10px 0 28px;padding:22px 24px;border-radius:12px;border:1px solid #bdd4cb;background:#fff}
 .slo .settings,.slo .titleline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
@@ -79,6 +79,26 @@ table.wide{table-layout:fixed}table.wide td:first-child{min-width:0}
 @media(max-width:620px){.booknav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:18px}.booknav .btn{font-size:13px}.slo{padding:14px}.slo .knobs{grid-template-columns:1fr;gap:6px}.slo .barline{gap:6px;grid-template-columns:68px 1fr 68px;font-size:13px}.slo .barline strong{font-size:16px}.slo small{margin-left:0}.slo .titleline strong{font-size:17px}.studyNote .head{font-size:14px}.deliver{font-size:14px;padding:12px}.tabs{gap:10px}.tabs a{font-size:13px}}
 @media(max-width:360px){.tabs{gap:7px}.tabs a{font-size:12px}.layout,.bar,.mobilebar{padding-left:10px;padding-right:10px}}
 @media print{.booknav,.studyNote .tip,.slo .settings,.slo input,.slo button{display:none!important}.slo{break-inside:avoid}}
+.toc span{flex-shrink:0;white-space:nowrap}.source-task,.prefix-view{scroll-margin-top:calc(var(--header) + 20px)}
+.source-task{border:1px solid var(--edge);border-radius:9px;padding:13px 16px;margin:16px 0;background:#fcfcf8;font-size:15px}
+.source-task .source-label,.prefix-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.source-task p{margin:6px 0}.source-task .source-label{font-size:13px}.source-task .source-label strong{font-size:15px}
+.source-task .source-name{font-size:14px;font-weight:600}.source-task .local-command{display:block;font-size:13px;margin:8px 0 2px;padding:7px 10px}
+.source-task .source-foot{display:flex;align-items:baseline;gap:7px 16px;flex-wrap:wrap;font-size:14px}
+.prefix-view{border-radius:12px;border:1px solid #aecfc0;padding:19px 22px;background:white;margin:22px 0}
+.prefix-head label{color:var(--green);font-weight:650}.prefix-head select{margin-left:10px;padding:4px 8px;border:1px solid #aacbbf;border-radius:6px;background:#fff}
+.prefix-view .micro{margin:5px 0 12px;font-size:13px}.prefix-view .stats{margin:14px 0}
+.prefix-list{display:grid;gap:8px}.prefix-line{display:grid;grid-template-columns:118px 1fr 70px 66px;gap:12px;align-items:center;font-size:14px}
+.prefix-line .meter{height:12px;background:#f2f4f3;border-radius:4px;overflow:hidden;display:flex}
+.meter span:first-child{background:#007965}.meter span:last-child{background:#aaaec8}
+.prefix-line .num,.prefix-line .ev{font:13px var(--mono);text-align:right}
+.prefix-line .ev{color:var(--muted)}.prefix-line .ev.nonzero{color:#95480a}
+.prefix-view .after{background:var(--soft);padding:12px 15px;margin:15px 0 0;font-size:14px;border-radius:8px}
+.prefix-key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:12px}
+.prefix-key span:before{display:inline-block;content:'';width:10px;height:10px;border-radius:2px;background:#007965;margin-right:5px}
+.prefix-key span+span:before{background:#aaaec8}
+@media(max-width:620px){.prefix-view{padding:13px}.prefix-line{grid-template-columns:minmax(0,1fr) 72px 60px;gap:4px;font-size:13px}.prefix-line .meter{grid-row:2;grid-column:1/-1;height:8px}.prefix-list{gap:9px}.prefix-view .stats{display:grid;grid-template-columns:1fr;gap:4px}.prefix-view .stats>div{display:flex;justify-content:space-between;align-items:center;padding:3px}.prefix-view .stats strong{font-size:16px}.source-task{padding:10px 12px}.source-task .local-command{font-size:12px}.prefix-key{gap:8px}}
+@media print{.meter span{print-color-adjust:exact}.prefix-view{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -248,8 +268,23 @@ function plan(){
  const mini=skills.map((s,i)=>['s4-'+(i+1),s,'4.'+(i+1)])
  mini.push(['s7-3','模拟评分与试投','7.3'])
  panel('规划目录',toc,'plan','<b>按能力查找</b>'+mini.map(([k,v])=>`<a href="#${k}">${v}</a>`).join(''),[...toc.slice(0,5),...mini.slice(0,8),...toc.slice(5,8),mini[8],toc[8]])
- main.innerHTML=hero('AI INFRA　 /　 26 WEEKS','AI Infra 六个月职业成长规划','主攻推理引擎与性能优化')+`<article>${D.lead}${config(0)}<div class="controls">${topLink('w'+pad(firstOpen()),'查看 W'+pad(firstOpen())+' 实践　→','prime')}${topLink('lab','打开首月实验')}${topLink('s4-3','试算 KV 容量')}${topLink('b1','工程实战')}${topLink('b6','重算达标吞吐')}</div>${D.chapters.map(x=>x.content).join('')}</article>`+foot
+ main.innerHTML=hero('AI INFRA　 /　 26 WEEKS','AI Infra 六个月职业成长规划','主攻推理引擎与性能优化')+`<article>${D.lead}${config(0)}<div class="controls">${topLink('w'+pad(firstOpen()),'查看 W'+pad(firstOpen())+' 实践　→','prime')}${topLink('lab','打开首月实验')}${topLink('s4-3','试算 KV 容量')}${topLink('b1','工程实战')}${topLink('b7','开源实战')}${topLink('b6','重算达标吞吐')}</div>${D.chapters.map(x=>x.content).join('')}</article>`+foot
  calc();calendar();wrapTables();scoring();bindPrefs(0)
+}
+function sourceCard(item){
+ const box=document.createElement('section')
+ box.className='source-task'
+ box.innerHTML='<div class="source-label"><strong></strong><span class="micro"></span></div><p></p><div class="source-foot"><a class="source-name" target="_blank" rel="noopener noreferrer"></a><a class="step"></a></div><code class="local-command"></code>'
+ const get=s=>box.querySelector(s)
+ get('strong').textContent=item.name+'　·　'+(item.week<23?'开源选读':'冲刺复盘')
+ get('.micro').textContent=item.week<23?'替换 20–30 分钟原理阅读':'只复用已有证据'
+ get('p').textContent=item.task
+ get('.source-name').href=item.url
+ get('.source-name').textContent='源码　'+item.symbol+' ↗'
+ get('.step').href='#b7-h'+item.section
+ get('.step').textContent='看实验步骤 →'
+ get('code').textContent=item.command
+ return box.outerHTML
 }
 function week(n){
  currentW=n;const w=D.weeks[n-1],m=D.months[w.m]
@@ -262,7 +297,7 @@ function week(n){
  const test=n<=4?topLink('l'+n,'打开本周实验　→'):(n>=9&&n<=13?topLink('r'+(n===9?1:n===10?2:n===11?3:n===12?4:5),'进入调度实验　→'):(n>=23?topLink('s7-3','查看冲刺评分表　→'):''))
  main.innerHTML=hero('M'+pad(w.m+1)+'　/　W'+pad(m.list[0])+' – W'+pad(m.list[m.list.length-1]),m.heading)+`<div class="goal">${m.prompt}</div>${m.focus}${config(n)}
  <nav class="wkbar" aria-label="本月周次">${m.list.map(no=>topLink('w'+pad(no),'W'+pad(no),(no===n?'selected ':'')+(pref.done.includes(no)?'finish':''))).join('')}</nav>
- <section class="week"><h2>W${pad(n)}　${w.title}</h2>${rows.map((row,i)=>`<div class="work"><strong>${labels[i]}</strong><div>${row}</div></div>`).join('')}<div class="deliver"><strong>本周交付　·　计入原有工时</strong>${w.task}</div><details><summary>验收　做完后核对</summary>${w.text[3]}</details><div class="twocol"><label class="marked"><input type="checkbox" id="completed" ${pref.done.includes(n)?'checked':''}>我已独立完成本周验收</label>${test}</div>
+ <section class="week"><h2>W${pad(n)}　${w.title}</h2>${rows.map((row,i)=>`<div class="work"><strong>${labels[i]}</strong><div>${row}</div></div>`).join('')}<div class="deliver"><strong>本周交付　·　计入原有工时</strong>${w.task}</div>${sourceCard(w.oss)}<details><summary>验收　做完后核对</summary>${w.text[3]}</details><div class="twocol"><label class="marked"><input type="checkbox" id="completed" ${pref.done.includes(n)?'checked':''}>我已独立完成本周验收</label>${test}</div>
  <div class="studyNote"><div class="head"><label for="weekNote"><strong>这周留下一条证据</strong></label>
  <select id="level" aria-label="本周独立程度"><option value="-1">未评估</option><option value="0">0　还没能起步</option><option value="1">1　需要关键提示</option><option value="2">2　独立完成并验证</option><option value="3">3　能换条件复测</option></select></div>
  <textarea id="weekNote" rows="3" maxlength="400" placeholder="我独立写出了什么？哪个输入推翻了原判断？下次先测什么？"></textarea>
@@ -326,16 +361,49 @@ function sloPanel(){
  $('sloReset').onclick=()=>{$('rate').value='160';$('bucket').value='all';$('ttft').value='40';$('tpot').value='12';update()}
  update()
 }
+function prefixPanel(){
+ const el=document.createElement('section')
+ el.className='prefix-view'
+ el.id='prefixView'
+ el.innerHTML=`<div class="prefix-head"><strong>多给一页，能省多少次计算？</strong>
+ <label>物理容量<select id="prefixPages">${D.prefixSweep.map(s=>'<option value="'+s.pages+'">'+s.pages+' 页</option>').join('')}</select></label></div>
+ <p class="micro">同一组 7 个串行请求，每页 4 个 token。切换容量，观察第 6 次请求还能复用多少。</p>
+ <div class="stats" aria-live="polite"><div>累计复用<strong id="prefixReuse"></strong></div><div>实际计算<strong id="prefixWork"></strong></div><div>淘汰页数<strong id="prefixEvicted"></strong></div></div>
+ <div class="prefix-key"><span>复用 token</span><span>重算或首次计算</span></div>
+ <div id="prefixRows" class="prefix-list"></div><p class="after" id="prefixNote" aria-live="polite"></p>`
+ const labels=['A 首次输入','A 重复输入','A 追加 1 个','A 中途分叉','B 隔离输入','A 返回原分支','A 不满一页']
+ const select=el.querySelector('select')
+ select.value='4'
+ const at=$('b7-h4')
+ at.nextElementSibling.after(el)
+ function update(){
+    const idx=select.selectedIndex
+    const row=D.prefixSweep[idx]
+    const prev=D.prefixSweep[idx-1]
+    const delta=prev?prev.computed_tokens-row.computed_tokens:0
+    $('prefixReuse').textContent=row.reused_tokens+' / '+row.cold_tokens
+    $('prefixWork').textContent=row.computed_tokens+' 个'
+    $('prefixEvicted').textContent=row.cases.reduce((total,x)=>total+x.evicted,0)+' 页'
+    $('prefixRows').innerHTML=row.cases.map((x,i)=>`<div class="prefix-line"><span>${labels[i]}</span>
+    <div class="meter" aria-hidden="true"><span style="width:${100*x.reused/9}%"></span><span style="width:${100*x.computed/9}%"></span></div>
+    <span class="num" aria-label="复用 ${x.reused} 个，共 ${x.tokens} 个">${x.reused} / ${x.tokens}</span><span class="ev ${x.evicted?'nonzero':''}">淘汰 ${x.evicted}</span></div>`).join('')
+    const first=prev?(delta?'相比 '+prev.pages+' 页少算 '+delta+' 个 token。':'相比 '+prev.pages+' 页，计算量不变。'):'这是本组测试能容纳最长请求的最小页池。'
+    $('prefixNote').textContent=first+'A 返回时复用 '+row.cases[5].reused+' / 9 个 token。'+(row.pages===5?'第 5 次请求仍淘汰了 A 的旧分支叶子。':row.pages>=6?'两条命名空间的整页都能保留。':'此处只统计工作量，不能据此推断延迟。')
+ }
+ select.onchange=update
+ update()
+}
 function book(data,hash){
  const idx=D.books.indexOf(data)
  const toc=[[data.key,data.label,'00'],...data.sections]
  const others=D.books.map((x,i)=>'<a href="#'+x.key+'">'+pad(i+1)+'　'+x.label+'</a>').join('')
  const links=D.books.map(x=>topLink(x.key,x.label,x===data?'selected':'')).join('')
  panel('本章目录',toc,hash,'<b>工程实战</b>'+others,[...toc,...D.books.filter(x=>x!==data).map(x=>[x.key,x.label,'→'])])
- const start=[1,5,14,18,23,17][idx]
+ const start=[1,5,14,18,23,17,1][idx]
  const go=topLink('w'+pad(start),'对应周次 W'+pad(start))
  main.innerHTML='<nav class="booknav" aria-label="工程实战章节">'+links+'</nav>'+hero('LAB　/　'+pad(idx+1)+'　·　'+data.label,data.heading)+'<article>'+data.html+'</article><div class="footbar">'+topLink('plan','←　成长规划')+go+topLink('w'+pad(currentW),'继续 W'+pad(currentW)+'　→','prime')+'</div>'+foot
  if(data.key==='b6')sloPanel()
+ if(data.key==='b7')prefixPanel()
  wrapTables()
 }
 
@@ -349,7 +417,7 @@ function route(){
     active=mode;tabs(mode==='code'||mode==='runtime'?'lab':mode)
     sub=[...main.querySelectorAll('h2[id],h3[id]')]
  }
- const el=/^(?:p[1-8]|[rl][0-5]|s\d-\d+|b[1-6]-h\d+)$/.test(h)?$(h):null
+ const el=/^(?:p[1-8]|[rl][0-5]|s\d-\d+|b[1-7]-h\d+)$/.test(h)?$(h):null
  if(el)el.scrollIntoView({block:'start'});else window.scrollTo(0,0)
  if(section)mark(h);else if(mode==='plan'||mode==='lab'||mode==='runtime')mark(el?h:mode)
  document.title=(section?section.label:mode==='weeks'?'W'+pad(n)+' · '+D.weeks[n-1].title:mode==='runtime'?'调度实验':mode==='lab'?'起步实验':mode==='code'?'实验代码':'职业成长规划')+'｜AI Infra 六个月'

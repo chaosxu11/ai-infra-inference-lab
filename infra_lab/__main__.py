@@ -54,8 +54,19 @@ def parser():
     gqa = cmd("model", "full causal vs paged online attention")
     gqa.add_argument("--chunk", type=int, default=3)
     gqa.add_argument("--block", type=int, default=4)
+    hf = cmd("hf", "optional CPU parity with Transformers Llama using local random weights")
+    hf.add_argument("--chunk", type=int, default=3)
+    hf.add_argument("--block", type=int, default=4)
+    nano = cmd("nano", "optional CPU probe running five verified Nano-vLLM modules")
+    nano.add_argument("--root", type=Path, required=True, help="pinned local Nano-vLLM checkout")
     eng = cmd("engine", "replay W11 with a real decoder")
     eng.add_argument("--chunk", type=int, default=3)
+    prefix = cmd("prefix", "retained full pages, namespace isolation and LRU leaf eviction")
+    prefix.add_argument("--pages", type=int, default=4)
+    prefix.add_argument("--block", type=int, default=4)
+    cmd("prefix-sweep", "compare 3-8 physical pages with identical prompts and block size")
+    split = cmd("split-kv", "compare GQA KV partitions with dense and online attention")
+    split.add_argument("--parts", type=int, default=5)
     bench = cmd("bench", "paired CPU microbenchmarks")
     bench.add_argument("--repeats", type=int, default=12)
     bench.add_argument("--tile", type=int, default=128)
@@ -105,8 +116,28 @@ def run(a):
         }
     if a.task == "model":
         return compare(Decoder(), ids, a.chunk, a.block)
+    if a.task == "hf":
+        from .hf_parity import hf_demo
+
+        return hf_demo(a.chunk, a.block)
+    if a.task == "nano":
+        from .nano import nano_demo
+
+        return nano_demo(a.root)
     if a.task == "engine":
         return replay(a.chunk)
+    if a.task == "prefix":
+        from .prefix import prefix_demo
+
+        return prefix_demo(a.pages, a.block)
+    if a.task == "prefix-sweep":
+        from .prefix import capacity_sweep
+
+        return capacity_sweep()
+    if a.task == "split-kv":
+        from .split_kv import split_demo
+
+        return split_demo(a.parts)
     if a.task == "bench":
         return {
             "softmax": softmax_bench(tile=a.tile, repeats=a.repeats),
@@ -144,6 +175,20 @@ def run(a):
 
 
 def compact(task, output):
+    if task == "prefix-sweep":
+        return [
+            {
+                k: row[k]
+                for k in (
+                    "pages",
+                    "cold_tokens",
+                    "computed_tokens",
+                    "reused_tokens",
+                    "pages_after_close",
+                )
+            }
+            for row in output
+        ]
     if task in ("load", "fault"):
 
         def line(r):
@@ -195,7 +240,7 @@ def main():
                 )
                 f.write("\n")
         print(json.dumps(compact(args.task, data), ensure_ascii=False, allow_nan=False, indent=2))
-    except (OSError, ValueError, RuntimeError, ArithmeticError, AssertionError) as exc:
+    except (OSError, ValueError, RuntimeError, ArithmeticError, AssertionError, MemoryError) as exc:
         print(f"ERROR {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
     return 0

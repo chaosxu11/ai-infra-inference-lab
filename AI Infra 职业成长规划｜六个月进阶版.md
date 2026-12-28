@@ -8,6 +8,8 @@
 
 **个人工程项目。** 从 [工程训练](docs/01-工程训练.md) 找到本周改动的文件。已有参考程序实现两层小模型、分页缓存与本机流式服务。你只需逐周替换一个函数、做一个对照或排查一个故障。先保留自己的失败用例，再打开答案。配套的 [本机实测报告](docs/06-实测报告.md) 展示如何说明收益和限制。
 
+**开源项目怎样穿插。** 用 [开源实战](docs/07-开源实战.md) 每周替换一小段阅读或复测。W07 对照 Transformers，W09–13 从 Nano-vLLM 走到 vLLM 与 SGLang，W14–17 对照 Triton、FlashInfer、vLLM-Ascend，W18–22 用通信与压测源码校对假设。每个阶段只留下自己能复跑、能解释反例的一项证据。前 22 周无需整理过往工作。
+
 ## 一、半年后希望能接住什么工作
 
 ### 1.1 用一个陌生问题检验成长
@@ -159,7 +161,7 @@ Python 保留为做参考、建模与压测的主力。C++ 从 C++17 起步，�
 | 执行与输出 | `v1/worker/gpu_model_runner.py` 的 `execute_model`，再看调度器 `update_from_output` | 执行输入、异步边界、输出何时可见。其他后端查各自的实现 |
 | 回收与验证 | KV 管理器的 `free`、`v1/core/block_pool.py` 的 `free_blocks`，以及 `benchmarks/serve.py` 的 `calculate_metrics` | 哪些块仍有人使用，取消是否清理，哪些请求被计入指标 |
 
-**读完要能改变一个条件。** 先给两个请求相同前缀，再让其中一个执行中取消。预测哪些块还能命中、哪些可以回收。对照 [vLLM 的前缀缓存](https://docs.vllm.ai/en/stable/design/prefix_caching/) 与 [SGLang 的树形缓存](https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/mem_cache/radix_cache.py)，只比较键、复用单位和回收。仅做源码追踪时记录静态推断，跑过测试后再记录观察。
+**读完要能改变一个条件。** 先给两个请求相同前缀，再让其中一个执行中取消。预测哪些块还能命中、哪些可以回收。对照 [vLLM 的前缀缓存](https://docs.vllm.ai/en/stable/design/prefix_caching/) 与 [SGLang 的树形缓存](https://github.com/sgl-project/sglang/blob/2b9bb09cff94382bc54706a8a9db4c4589f80730/python/sglang/srt/mem_cache/radix_cache.py#L463-L517)，只比较键、复用单位和回收。仅做源码追踪时记录静态推断，跑过测试后再记录观察。
 
 ### 4.5 体系结构与算子　先预测，再验证
 

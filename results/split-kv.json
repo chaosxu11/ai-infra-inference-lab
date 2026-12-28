@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "task": "split-kv",
+  "environment": {
+    "python": "3.11.7",
+    "numpy": "1.26.4",
+    "system": "Windows",
+    "machine": "AMD64",
+    "cpu_logical": 16,
+    "threads_env": 1,
+    "seed": 17
+  },
+  "data": {
+    "evidence": "CPU FP32 causal GQA, separate KV partitions with pairwise reduction",
+    "parts": 5,
+    "cases": [
+      {
+        "kv": 17,
+        "queries": 17,
+        "kv_heads": 2,
+        "empty_partitions": 0,
+        "split_max_abs": 2.384185791015625e-07,
+        "online_max_abs": 2.384185791015625e-07
+      },
+      {
+        "kv": 17,
+        "queries": 4,
+        "kv_heads": 2,
+        "empty_partitions": 0,
+        "split_max_abs": 1.7881393432617188e-07,
+        "online_max_abs": 1.7881393432617188e-07
+      },
+      {
+        "kv": 17,
+        "queries": 1,
+        "kv_heads": 1,
+        "empty_partitions": 0,
+        "split_max_abs": 1.1920928955078125e-07,
+        "online_max_abs": 1.1920928955078125e-07
+      },
+      {
+        "kv": 3,
+        "queries": 3,
+        "kv_heads": 4,
+        "empty_partitions": 2,
+        "split_max_abs": 1.1920928955078125e-07,
+        "online_max_abs": 1.1920928955078125e-07
+      },
+      {
+        "kv": 1,
+        "queries": 1,
+        "kv_heads": 2,
+        "empty_partitions": 4,
+        "split_max_abs": 0.0,
+        "online_max_abs": 0.0
+      }
+    ],
+    "two_block_control": {
+      "mean_of_outputs": 0.5,
+      "rescaled": 0.9975274205207825
+    }
+  }
+}
