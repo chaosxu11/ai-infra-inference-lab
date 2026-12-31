@@ -49,6 +49,12 @@ def parser():
         return arg
 
     cmd("demo", "numerics, paged GQA and W11 scheduler in one run")
+    journey = cmd("journey", "trace prompt, sampling, KV and release in one CPU decoder")
+    journey.add_argument("--prompt", type=int, default=5, help="prompt length for A")
+    journey.add_argument("--outputs", type=int, default=3, help="generated token count for A")
+    journey.add_argument("--chunk", type=int, default=3, help="prefill limit per request")
+    journey.add_argument("--block", type=int, default=4, help="KV page size")
+    journey.add_argument("--mix", action="store_true", help="add B with 2 input and 2 output tokens")
     cmd("math", "gradient and INT8 study")
     cmd("profile", "ideal Roofline, dependency example and local CPU forward spans")
     gqa = cmd("model", "full causal vs paged online attention")
@@ -81,11 +87,16 @@ def parser():
     fault = cmd("fault", "slow one worker during middle third of observation")
     fault.add_argument("--rate", type=int, default=70)
     fault.add_argument("--waiting", type=int, default=8)
+    fault.add_argument("--chunk", type=int, default=4, help="prefill limit per request (1-12)")
+    load.add_argument("--chunk", type=int, nargs="+", default=[4], help="compare prefill limits (1-12)")
     for a in [load, fault]:
         a.add_argument("--stages", action="store_true", help="record six first-token stages")
         a.add_argument("--window-ms", type=int, default=1000)
         a.add_argument("--ttft-ms", type=float, default=40.0)
         a.add_argument("--tpot-ms", type=float, default=12.0)
+    for a in [journey, load, fault]:
+        a.add_argument("--parts", type=int, help="use split-KV instead of online attention (2-32)")
+        a.add_argument("--mine", choices=["plan", "merge", "both"], help="use learner code")
     src = cmd("source", "locate V1 symbols from a local source checkout without importing it")
     src.add_argument("root", type=Path)
     src.add_argument("--ascend", action="store_true")
@@ -104,6 +115,10 @@ def parser():
 
 def run(a):
     ids = [4, 5, 4, 5, 1, 0, 1, 2, 19, 11, 5]
+    if a.task == "journey":
+        from .journey import journey
+
+        return journey(a.prompt, a.outputs, a.chunk, a.block, mix=a.mix, parts=a.parts, mine=a.mine)
     if a.task == "math":
         return numerics()
     if a.task == "profile":
@@ -149,7 +164,10 @@ def run(a):
         return asyncio.run(loopback())
     if a.task == "load":
         return asyncio.run(
-            sweep(a.rates, a.queues, a.window_ms, a.repeats, a.ttft_ms, a.tpot_ms, a.stages)
+            sweep(
+                a.rates, a.queues, a.window_ms, a.repeats, a.ttft_ms, a.tpot_ms, a.stages,
+                chunks=a.chunk, parts=a.parts, mine=a.mine,
+            )
         )
     if a.task == "fault":
         return asyncio.run(
@@ -158,6 +176,9 @@ def run(a):
                 a.window_ms,
                 a.waiting,
                 slow=True,
+                chunk=a.chunk,
+                parts=a.parts,
+                mine=a.mine,
                 ttft_ms=a.ttft_ms,
                 tpot_ms=a.tpot_ms,
                 stages=a.stages,
@@ -196,6 +217,9 @@ def compact(task, output):
             return {
                 "rate": r["rate"],
                 "waiting": r["config"]["waiting"],
+                "chunk": r["config"]["chunk"],
+                "mode": r["mode"],
+                "attention": r["attention"],
                 "sent": m["sent"],
                 "terminal": m["terminal"],
                 "pending": m["pending"],

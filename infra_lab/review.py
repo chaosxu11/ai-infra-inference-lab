@@ -57,12 +57,16 @@ def recompute(doc: dict, ttft_ms=40.0, tpot_ms=12.0, bucket="all") -> list[dict]
         samples = verify_row(r)
         if bucket != "all":
             samples = [s for s in samples if s.bucket == bucket]
-        key = r["rate"], r["config"]["waiting"]
+        key = (
+            r["rate"], r["config"]["waiting"], r["config"]["chunk"],
+            r.get("mode", "reference"), r.get("attention", "online"),
+        )
         groups[key].append(summary(samples, r["all"]["window_ms"], ttft_ms, tpot_ms))
         if "stamps" in r:
             timing_groups[key].append(stage_summary(samples, r["stamps"], r["all"]["window_ms"]))
     output = []
-    for (rate, waiting), ms in sorted(groups.items()):
+    for group, ms in sorted(groups.items()):
+        rate, waiting, chunk, mode, attention = group
 
         def p95(key):
             vals = [m[key]["p95"] for m in ms if m[key]["n"]]
@@ -72,6 +76,9 @@ def recompute(doc: dict, ttft_ms=40.0, tpot_ms=12.0, bucket="all") -> list[dict]
             {
                 "rate": rate,
                 "waiting": waiting,
+                "chunk": chunk,
+                "mode": mode,
+                "attention": attention,
                 "bucket": bucket,
                 "runs": len(ms),
                 "sent_total": sum(m["sent"] for m in ms),
@@ -87,7 +94,7 @@ def recompute(doc: dict, ttft_ms=40.0, tpot_ms=12.0, bucket="all") -> list[dict]
                 "median_p95_lag_ms": p95("dispatch_lag_ms"),
             }
         )
-        timings = timing_groups[(rate, waiting)]
+        timings = timing_groups[group]
         if timings:
             n = sum(t["n"] for t in timings)
             output[-1]["stage_n"] = n

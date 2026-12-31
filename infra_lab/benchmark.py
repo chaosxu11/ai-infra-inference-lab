@@ -7,6 +7,7 @@ from dataclasses import asdict, dataclass
 from time import perf_counter, sleep
 
 from .engine import Config
+from .journey import components, journey
 from .kv import positive
 from .metrics import Sample, summary, stage_summary
 from .model import Decoder
@@ -47,11 +48,20 @@ async def run_load(
     stages: bool = False,
     ttft_ms: float = 40,
     tpot_ms: float = 12,
+    chunk: int = 4,
+    parts: int | None = None,
+    mine: str | None = None,
 ) -> dict:
     """One worker, fixed spacing, no waiting for earlier replies before sending."""
     offers = workload(rate, window_ms)
-    model = Decoder()
-    cfg = Config(waiting=waiting, budget=12, slots=4, pages=40, block=4, chunk=4)
+    cfg = Config(waiting=waiting, budget=12, slots=4, pages=40, block=4, chunk=chunk)
+    if chunk > cfg.budget:
+        raise ValueError("choose a prefill chunk between 1 and the service budget of 12")
+    planner, attention, backend = components(mine, parts)
+    if mine or parts is not None:
+        # Fail early on incomplete implementations, outside the service measurement.
+        journey(12, 2, chunk, mix=True, parts=parts, mine=mine)
+    model = Decoder(cached_attention=attention)
     # Inputs and expected tokens are prepared before the measurement window.
     expected = {}
     for o in offers:
@@ -59,7 +69,7 @@ async def run_load(
         if key not in expected:
             expected[key] = model.greedy(o.ids, o.count)
     # Warm up the same worker thread pool and the actual incremental path.
-    async with Service(model, cfg) as warm:
+    async with Service(model, cfg, planner=planner) as warm:
         for o in offers[:2]:
             s = warm.submit(o.name, o.ids, o.count)
             if [x async for x in s] != expected[o.ids, o.count] or s.status != "ok":
@@ -105,7 +115,7 @@ async def run_load(
         )
 
     async with Service(
-        model, cfg, delay=pause if slow else None, observe=observe if stages else None
+        model, cfg, planner=planner, delay=pause if slow else None, observe=observe if stages else None
     ) as svc:
         readers = []
         start = perf_counter()
@@ -131,6 +141,8 @@ async def run_load(
     result = {
         "rate": rate,
         "config": asdict(cfg),
+        "mode": mine or "reference",
+        "attention": backend,
         "slow": slow,
         "timeout_ms": 250,
         "drain_ms": drain_ms,
@@ -176,14 +188,22 @@ async def sweep(
     ttft_ms=40.0,
     tpot_ms=12.0,
     stages=False,
+    *,
+    chunks=(4,),
+    parts=None,
+    mine=None,
 ) -> list[dict]:
     positive(repeats)
+    if not chunks or any(type(c) is not int or not 1 <= c <= 12 for c in chunks):
+        raise ValueError("choose prefill chunks between 1 and the service budget of 12")
+    configs = [(waiting, chunk) for waiting in queues for chunk in chunks]
     results = []
     for rep in range(repeats):
         for rate in rates:
-            for waiting in queues if rep % 2 == 0 else tuple(reversed(queues)):
+            for waiting, chunk in (configs if rep % 2 == 0 else reversed(configs)):
                 row = await run_load(
-                    rate, window_ms, waiting, ttft_ms=ttft_ms, tpot_ms=tpot_ms, stages=stages
+                    rate, window_ms, waiting, ttft_ms=ttft_ms, tpot_ms=tpot_ms, stages=stages,
+                    chunk=chunk, parts=parts, mine=mine,
                 )
                 row["repeat"] = rep + 1
                 results.append(row)

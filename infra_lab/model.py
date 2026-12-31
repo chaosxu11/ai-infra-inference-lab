@@ -114,8 +114,10 @@ def online_attention(
 
 
 class Decoder:
-    def __init__(self, shape: Shape = Shape(), seed: int = 17):
+    def __init__(self, shape: Shape = Shape(), seed: int = 17, *, cached_attention=online_attention):
         self.shape = shape
+        # The dense reference stays independent when students plug in a KV reduction.
+        self.cached_attention = cached_attention
         rng = np.random.default_rng(seed)
 
         def weight(m, n):
@@ -170,7 +172,7 @@ class Decoder:
             if cache is None:
                 a = dense_attention(q, k, v)
             else:
-                a = online_attention(q, chain(cache.tiles(layer), [(k, v)]), start)
+                a = self.cached_attention(q, chain(cache.tiles(layer), [(k, v)]), start)
                 staged.append((k, v))
             x = x + a.reshape(n, s.width) @ w.out
             r = rms(x)

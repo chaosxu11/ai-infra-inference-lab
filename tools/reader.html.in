@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>AI Infra · 六个月职业成长规划</title>
+<title>AI Infra · 六个月学习路线</title>
 <style>
 :root{--bg:#fafaf8;--paper:#fff;--ink:#162f39;--copy:#2a414b;--green:#006757;--soft:#e8f3ee;--muted:#567079;--edge:#d9e5e0;--amber:#9a5817;--header:68px;--mono:Consolas,"SFMono-Regular",monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--copy);font:16px/1.88 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;overflow-wrap:anywhere}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#9cbeb7}a:hover{text-decoration-color:var(--green)}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none}button:disabled{opacity:.45;cursor:auto}a,button,input,select,summary{outline-offset:4px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--green)}
@@ -67,7 +67,7 @@ th,td{padding:12px 14px;vertical-align:top}th{color:#1a413e;background:#e3efea;f
 .slo .settings,.slo .titleline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .slo .titleline strong{font-size:19px}.slo .titleline button{font-size:13px;color:var(--green);text-decoration:underline}
 .slo .settings label{font-size:14px;display:flex;gap:10px;align-items:center}
-.slo .settings select{padding:5px 10px}.slo .knobs label{color:var(--ink);font-size:14px}
+.slo .settings select{padding:5px 10px}#loadComparison{padding:12px}#loadComparison .slo{margin-bottom:0}#loadComparison .barline span{white-space:nowrap}.slo .knobs label{color:var(--ink);font-size:14px}
 .slo output{display:block;font:700 21px/1.5 var(--mono);color:var(--green);margin-top:4px}.slo input{width:100%;margin:5px 0 0;accent-color:var(--green)}
 .slo .compare{margin-top:20px;display:grid;gap:16px}.slo .barline{display:grid;grid-template-columns:80px 1fr 100px;gap:12px;align-items:center;font-size:14px}
 .slo .barline strong{text-align:right;font:700 20px/1.2 var(--mono);color:#165b52}
@@ -99,10 +99,56 @@ table.wide{table-layout:fixed}table.wide td:first-child{min-width:0}
 .prefix-key span+span:before{background:#aaaec8}
 @media(max-width:620px){.prefix-view{padding:13px}.prefix-line{grid-template-columns:minmax(0,1fr) 72px 60px;gap:4px;font-size:13px}.prefix-line .meter{grid-row:2;grid-column:1/-1;height:8px}.prefix-list{gap:9px}.prefix-view .stats{display:grid;grid-template-columns:1fr;gap:4px}.prefix-view .stats>div{display:flex;justify-content:space-between;align-items:center;padding:3px}.prefix-view .stats strong{font-size:16px}.source-task{padding:10px 12px}.source-task .local-command{font-size:12px}.prefix-key{gap:8px}}
 @media print{.meter span{print-color-adjust:exact}.prefix-view{break-inside:avoid}}
+
+.routeintro{display:flex;align-items:center;justify-content:space-between;gap:28px;background:linear-gradient(116deg,#e6f2ec 0%,#edf5f0 100%);border:1px solid #cde2d9;padding:20px 24px;border-radius:12px}
+.routeintro .btn{flex-shrink:0}.routeintro strong{display:block;font-size:20px;line-height:1.6;margin-top:3px}
+.routeintro p,.weekgoal p{margin:6px 0 0}.routeintro p{font-size:15px;line-height:1.8}
+.mapfilters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 10px}.mapcaption{font-size:14px;color:var(--muted)}
+.mapcaption .tinyact{margin-left:8px}.mapsettings{background:transparent;padding:0;max-width:100%;font-size:14px}
+.mapsettings summary{font-weight:500}.mapsettings .config{margin-top:10px}
+.mapmonth h2{display:flex;align-items:baseline;gap:14px;margin:34px 0 0;padding-top:22px;font-size:22px}
+.mapmonth h2 span{font:bold 16px var(--mono);color:var(--green)}
+.mapmonth>p{font-size:15px;color:var(--muted);margin:5px 0 13px}
+.routetable{background:white;border:1px solid var(--edge);border-radius:10px;overflow:hidden}
+.mapline{display:grid;grid-template-columns:60px 1.05fr 1.12fr 1.13fr 1fr;font-size:14px;line-height:1.65;text-decoration:none;color:var(--copy);align-items:stretch}
+.mapline+.mapline{border-top:1px solid var(--edge)}
+.mapline b,.mapline span{display:flex;align-items:center;padding:13px 10px}
+.mapline span[hidden]{display:none}.mapline b{color:var(--green);font:600 13px var(--mono);white-space:nowrap;padding-left:13px}
+.mapline span:last-child{font-weight:600;color:#214656}.mapline.titles{color:#315548;background:#e8f2ed;font-size:13px;font-weight:600}
+.mapline.titles>*{padding-top:8px;padding-bottom:8px}
+a.mapline:hover,a.mapline:focus-visible{background:#f1f7f5;color:#006757;outline-offset:-3px}
+.mapline.cleared b{color:#237362}.mapline.here{box-shadow:inset 3px 0 var(--green);background:#f6fbf9}
+.single .mapline{grid-template-columns:65px 1.5fr 1fr}.single a.mapline{font-size:15px}
+.weekdate{margin-top:-8px}.weekgoal{margin:0 0 18px;font-size:17px;line-height:1.8}
+.weekgoal .over{font-size:13px}.week .work{grid-template-columns:105px minmax(0,1fr);gap:13px}
+.reader-ref,.reader-ref p{display:inline;font-size:14px}.reader-ref{color:var(--muted)}
+.request-demo select{border-radius:6px;border:1px solid #a8c7b6;background:white;padding:6px 9px;font-size:14px;max-width:100%}
+#replay{font-size:15px}#replay>p{margin:10px 0}.replay-controls{display:flex;gap:14px;align-items:center;margin:8px 0 13px}
+.replay-controls input{flex:1;min-width:0;accent-color:var(--green)}.replay-controls button{padding:5px 12px}
+.trace-detail{background:white;border:1px solid #cde4d9;border-radius:8px;margin:8px 0;padding:12px 16px}
+.trace-detail p{margin:2px 0 6px}.trace-detail dl{display:grid;grid-template-columns:1fr 1fr 1.45fr 1fr 1fr;gap:6px;margin:6px 0 2px;font-size:13px}
+.trace-detail dt{color:var(--muted)}.trace-detail dd{margin:0;color:var(--green);font:bold 17px/1.6 var(--mono)}.trace-result{font-weight:600;color:#165746}
+.local-command{display:block;font-size:13px;overflow-wrap:anywhere;padding:8px 10px;background:#edf2ef}
+@media(max-width:1050px){.mapline{grid-template-columns:54px repeat(4,1fr);font-size:13px}.mapline b,.mapline span{padding:10px 7px}}
+@media(max-width:780px){.routeintro{display:block;padding:16px}.routeintro .btn{margin:12px 0 2px}.mapmonth h2{font-size:20px}.mapfilters{gap:6px}.mapfilters .btn{font-size:13px;padding:6px 9px}}
+@media(max-width:640px){
+ .mapline.titles{display:none}.mapline,.single .mapline{grid-template-columns:47px minmax(0,1fr);font-size:14px;padding:10px 6px}
+ .mapline b{grid-row:1/5;padding:4px;align-items:baseline;margin-top:3px}.mapline span{grid-column:2;align-items:baseline;display:grid;grid-template-columns:83px minmax(0,1fr);padding:2px 4px;gap:6px}
+ .mapline span::before{content:attr(data-label);font-size:12px;color:var(--muted);font-weight:500}
+ .mapline span:last-child{color:var(--ink)}.mapmonth>p{font-size:14px}.mapmonth h2{gap:9px;font-size:19px}.mapmonth h2 span{font-size:14px}
+ .mapfilters{display:grid;grid-template-columns:1fr 1fr}.mapfilters .btn{font-size:14px}
+ .trace-detail dl{grid-template-columns:1fr 1fr 1fr}.trace-detail{padding:10px}.replay-controls{gap:6px}.replay-controls button{padding:5px 9px}
+ .request-demo{padding:11px}.weekgoal{font-size:16px}.routeintro strong{font-size:18px}
+}
+@media print{
+ .mapfilters,.mapsettings,.mapcaption .tinyact,.replay-controls{display:none!important}
+ .mapmonth,.trace-detail,.mapline{break-inside:avoid}.mapmonth h2{margin-top:12px;padding-top:8px}
+ .mapline b,.mapline span{padding:6px}.mapline{font-size:10pt}
+}
 </style>
 </head>
 <body>
-<header><div class="bar"><a href="#plan" class="logo" aria-label="返回成长规划"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#006757" rx="9"/><path d="M8 24h5m-5-6h11m-11-6h17" stroke="white" stroke-width="3.4" stroke-linecap="round"/><circle cx="25.5" cy="23" r="3" fill="#ace7bb"/></svg><b>AI Infra</b><span>六个月成长手册</span></a><nav class="tabs" aria-label="主导航"><a id="planTab" href="#plan">成长规划</a><a id="weeksTab" href="#w01">逐周实践</a><a id="labTab" href="#lab">起步实验</a><a id="bookTab" href="#b1">工程实战</a></nav><button class="print" onclick="window.print()">打印本页</button></div><div class="mobilebar"><label for="jump">章节</label><select id="jump"></select></div></header>
+<header><div class="bar"><a href="#map" class="logo" aria-label="返回学习路线"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#006757" rx="9"/><path d="M8 24h5m-5-6h11m-11-6h17" stroke="white" stroke-width="3.4" stroke-linecap="round"/><circle cx="25.5" cy="23" r="3" fill="#ace7bb"/></svg><b>AI Infra</b><span>六个月成长手册</span></a><nav class="tabs" aria-label="主导航"><a id="mapTab" href="#map">学习路线</a><a id="weeksTab" href="#w01">每周任务</a><a id="planTab" href="#plan">职业规划</a><a id="bookTab" href="#b1">工程实战</a></nav><button class="print" onclick="window.print()">打印本页</button></div><div class="mobilebar"><label for="jump">章节</label><select id="jump"></select></div></header>
 <div class="layout"><aside aria-label="目录" id="side"></aside><main id="content"></main></div>
 <script id="data" type="application/json">__INTERNAL__</script>
 <script>
@@ -112,7 +158,7 @@ const pad=x=>String(x).padStart(2,'0')
 let active='',currentW=1,lastScroll=0,items=[],links=[],sub=[]
 
 const key6='infra_26w_2026_12_v1'
-const base6=()=>({id:key6,start:'2026-12-28',hours:10,notes:Array(26).fill(""),levels:Array(26).fill(-1),done:[],real:false,match:false,scores:Array.from({length:6},()=>[-1,-1,-1])})
+const base6=()=>({id:key6,start:'2026-12-28',hours:12,notes:Array(26).fill(""),levels:Array(26).fill(-1),done:[],real:false,match:false,scores:Array.from({length:6},()=>[-1,-1,-1])})
 let pref=base6(),warn=''
 const validDate=t=>typeof t==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t)&&t>='2020-01-01'&&t<='2098-12-31'&&Number.isFinite(Date.parse(t))&&new Date(t+'T00:00:00Z').toISOString().slice(0,10)===t
 function cleanPref(o){
@@ -140,7 +186,9 @@ return `<div class="config"><label>第 1 周起点<input type="date" id="mdstart
 function bindPrefs(n){
  const repaint=()=>{
    const y=window.scrollY
-   if(n)week(n);else plan()
+   if(n)week(n)
+   else if(active==='map'){roadmap();$('mapsettings').open=true}
+   else plan()
    sub=[...main.querySelectorAll('h2[id],h3[id]')]
    window.scrollTo(0,y)
  }
@@ -161,7 +209,7 @@ function bindPrefs(n){
      if(file.size>131072)throw Error('large')
      const u=cleanPref(JSON.parse(await file.text()))
      if(!confirm('将使用备份中的 '+u.done.length+' 个已验收周、时长、笔记、分数和起始日覆盖此页面的记录。确定恢复？'))return
-     pref=u;writePref();currentW=n||firstOpen();tabs(n?'weeks':'plan');repaint()
+     pref=u;writePref();currentW=n||firstOpen();tabs(n?'weeks':active==='map'?'map':'plan');repaint()
    }catch{if($('prefMsg'))$('prefMsg').textContent='备份格式不正确，原进度已保留。'}finally{e.target.value=''}
  }
  if(n){
@@ -174,7 +222,7 @@ function bindPrefs(n){
     if(e.target.checked)pref.done.push(n)
     pref.done.sort((a,b)=>a-b);writePref()
     $('pcounter').textContent=pref.done.length+' / 26 周已验收'
-    document.querySelector('.selected').classList.toggle('finish',e.target.checked)
+    document.querySelector('.wkbar .selected').classList.toggle('finish',e.target.checked)
     document.querySelector('.stdyline a[data-n="'+n+'"]').classList.toggle('ok',e.target.checked)
    }
  }
@@ -203,7 +251,7 @@ function panel(label,vals,key,short='',mobile=vals){
 }
 jump.onchange=()=>location.hash=jump.value
 function tabs(which){
- for(const id of ['plan','weeks','lab','book']){const el=$(id+'Tab'),on=id===which;el.classList.toggle('on',on);if(on)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
+ for(const id of ['map','plan','weeks','book']){const el=$(id+'Tab'),on=id===which;el.classList.toggle('on',on);if(on)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
  $('weeksTab').href='#w'+pad(currentW)
 }
 function wrapTables(){
@@ -268,41 +316,118 @@ function plan(){
  const mini=skills.map((s,i)=>['s4-'+(i+1),s,'4.'+(i+1)])
  mini.push(['s7-3','模拟评分与试投','7.3'])
  panel('规划目录',toc,'plan','<b>按能力查找</b>'+mini.map(([k,v])=>`<a href="#${k}">${v}</a>`).join(''),[...toc.slice(0,5),...mini.slice(0,8),...toc.slice(5,8),mini[8],toc[8]])
- main.innerHTML=hero('AI INFRA　 /　 26 WEEKS','AI Infra 六个月职业成长规划','主攻推理引擎与性能优化')+`<article>${D.lead}${config(0)}<div class="controls">${topLink('w'+pad(firstOpen()),'查看 W'+pad(firstOpen())+' 实践　→','prime')}${topLink('lab','打开首月实验')}${topLink('s4-3','试算 KV 容量')}${topLink('b1','工程实战')}${topLink('b7','开源实战')}${topLink('b6','重算达标吞吐')}</div>${D.chapters.map(x=>x.content).join('')}</article>`+foot
+ main.innerHTML=hero('AI INFRA　 /　 26 WEEKS','AI Infra 六个月职业成长规划','主攻推理引擎与性能优化')+`<article>${D.lead}${config(0)}<div class="controls">${topLink('w'+pad(firstOpen()),'查看 W'+pad(firstOpen())+' 实践　→','prime')}${topLink('map','26 周路线图')}${topLink('s4-3','试算 KV 容量')}${topLink('b1','工程实战')}${topLink('b7','开源实战')}${topLink('b6','重算达标吞吐')}</div>${D.chapters.map(x=>x.content).join('')}</article>`+foot
  calc();calendar();wrapTables();scoring();bindPrefs(0)
 }
-function sourceCard(item){
- const box=document.createElement('section')
- box.className='source-task'
- box.innerHTML='<div class="source-label"><strong></strong><span class="micro"></span></div><p></p><div class="source-foot"><a class="source-name" target="_blank" rel="noopener noreferrer"></a><a class="step"></a></div><code class="local-command"></code>'
- const get=s=>box.querySelector(s)
- get('strong').textContent=item.name+'　·　'+(item.week<23?'开源选读':'冲刺复盘')
- get('.micro').textContent=item.week<23?'替换 20–30 分钟原理阅读':'只复用已有证据'
- get('p').textContent=item.task
- get('.source-name').href=item.url
- get('.source-name').textContent='源码　'+item.symbol+' ↗'
- get('.step').href='#b7-h'+item.section
- get('.step').textContent='看实验步骤 →'
- get('code').textContent=item.command
- return box.outerHTML
+let mapTrack='all'
+function roadmap(){
+ const nav=[['map','路线总览','00'],...D.months.map((m,i)=>['stage'+(i+1),m.title,'M'+pad(i+1)])]
+ panel('按月定位',nav,'map','<b>沿项目追踪</b><a href="#w01">W01　生成循环</a><a href="#w07">W07　增量对拍</a><a href="#w11">W11　策略对照</a><a href="#w15">W15　分片合并</a><a href="#w21">W21　负载对照</a><a href="#w22">W22　服务验收</a><br><a href="#lab">可选语法热身</a><a href="#runtime">调度模拟器</a>')
+ const labels=['系统与 C++','引擎与模型','算子与性能','项目进展']
+ const next=firstOpen()
+ const monthCard=(m,i)=>{
+    const rows=m.list.map(n=>{
+      const w=D.weeks[n-1],ok=pref.done.includes(n)
+      return '<a class="mapline'+(ok?' cleared':'')+(n===next&&!ok?' here':'')+'" href="#w'+pad(n)+'"><b>W'+pad(n)+(ok?' ✓':'')+'</b>'+
+        w.grid.map((value,index)=>'<span data-col="'+index+'" data-label="'+labels[index]+'">'+value+'</span>').join('')+'</a>'
+    }).join('')
+    const header=labels.map((v,i)=>'<span data-col="'+i+'">'+v+'</span>').join('')
+    return '<section class="mapmonth"><h2 id="stage'+(i+1)+'"><span>M'+pad(i+1)+'</span>'+m.heading+'</h2><p>'+m.prompt+'</p><div class="routetable"><div class="mapline titles"><b>周次</b>'+header+'</div>'+rows+'</div></section>'
+ }
+ const options=['全部方向',...labels.slice(0,3)]
+ main.innerHTML=hero('AI INFRA　 /　 26 WEEKS','六个月学习路线','从一条生成请求，学到推理引擎、算子优化和服务交付')+
+    '<div class="routeintro"><div><span class="over">'+(pref.done.length===26?'回顾':'继续学习')+'　/　W'+pad(next)+'</span><strong>'+D.weeks[next-1].title+'</strong>'+D.weeks[next-1].goal+'</div>'+topLink('w'+pad(next),'打开 W'+pad(next)+'　→','prime')+'</div>'+
+    '<nav class="mapfilters" aria-label="选择学习方向">'+options.map((v,i)=>'<button class="btn" data-mode="'+(i?i-1:'all')+'">'+v+'</button>').join('')+'</nav>'+
+    '<div class="mapcaption">横向看每周的一个项目任务，纵向看技术如何逐层加深。点击任意一行查看掌握标准。<br>每周 '+pref.hours+' 小时，共 '+pref.hours*26+' 小时。已验收 '+pref.done.length+' / 26 周。<button class="tinyact" id="showOptions">调整日期与工时</button></div>'+
+    '<details class="mapsettings" id="mapsettings"><summary>学习进度与备份</summary>'+config(0)+'</details>'+
+    '<div id="road">'+D.months.map(monthCard).join('')+'</div><div class="controls">'+topLink('plan','看职业规划与能力标准')+topLink('s7-3','两轮模拟评分')+topLink('lab','可选热身')+'</div>'+foot
+ const setMode=mode=>{
+   mapTrack=mode
+   $('road').classList.toggle('single',mode!=='all')
+   for(const cell of $('road').querySelectorAll('[data-col]')){
+      cell.hidden=mode!=='all'&&cell.dataset.col!=='3'&&cell.dataset.col!==mode
+   }
+   for(const button of main.querySelectorAll('[data-mode]')){
+      const selected=button.dataset.mode===mode
+      button.setAttribute('aria-pressed',String(selected))
+      button.classList.toggle('selected',selected)
+   }
+ }
+ for(const button of main.querySelectorAll('[data-mode]'))button.onclick=()=>setMode(button.dataset.mode)
+ setMode(mapTrack)
+ $('showOptions').onclick=()=>{$('mapsettings').open=true;$('mdhours').focus()}
+ if(warn)$('mapsettings').open=true
+ bindPrefs(0)
+}
+function replayPanel(initial){
+ const el=$('replay')
+ const labels=['分块预填','只生成一个','跨页写入','每次预填一行','长短混合 · 块 6','长短混合 · 块 3','相同混合 · 5 路 Split-KV']
+ el.innerHTML='<label>场景 <select id="traceCase">'+labels.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select></label>'+
+   '<p id="traceInput"></p><div class="replay-controls"><button class="btn" id="prevTurn">上一轮</button><input type="range" value="1" min="1" id="traceTurn" aria-label="当前调度轮次"><button class="btn" id="nextTurn">下一轮</button></div>'+
+   '<div id="traceReport" aria-live="polite"></div><p class="micro">本地 CPU 解码器的实算记录。每轮按请求串行计算。页表取写入后、可能释放前的快照。轮数仅表示调度顺序。</p><code id="traceCmd" class="local-command"></code>'
+ let run
+ const slider=$('traceTurn'),choose=$('traceCase')
+ function show(){
+   const turn=Number(slider.value),atEnd=turn===run.finish
+   $('prevTurn').disabled=turn===1
+   $('nextTurn').disabled=atEnd
+   const rows=run.trace.filter(r=>r.turn===turn)
+   const describe=r=>r.token===null?'提示未读完，本轮不接纳候选。':(r.generated===1?'提示已读完，产生首个 token。':'输入上一个输出，产生下一个 token。')+(r.finished?' 到达上限，随后释放。':'')
+   const prior=run.trace.filter(r=>r.turn<=turn).reduce((s,r)=>s+r.new,0)
+   const out=rows.map(r=>'<div class="trace-detail"><strong>'+r.request+'　·　'+(r.phase==='prefill'?'Prefill':'Decode')+'</strong><p>'+describe(r)+'</p><dl>'+
+      [['本轮输入',r.new],['已写 KV',r.kv],['物理页表','['+r.table.join(', ')+']'],['输出 ID',r.token??'—'],['累计生成',r.generated]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+
+      '</dl></div>').join('')
+   const endNote=atEnd?'<p class="trace-result">实际计算 '+run.work+' 个位置。结束后占用 '+run.pages_after+' 页。逐位置 logits 最大绝对误差 '+run.max_abs.toExponential(2)+'。'+(run.first_turn.B?'短请求 B 在第 '+run.first_turn.B+' 轮首次输出。':'')+'</p>':''
+   $('traceReport').innerHTML='<div class="prefix-head"><strong>第 '+turn+' / '+run.finish+' 轮</strong><span>累计计算 '+prior+' 个位置</span></div>'+out+endNote
+ }
+ function loadExample(){
+   const {args,result}=D.traces[Number(choose.value)]
+   run=result;slider.max=run.finish;slider.value=1
+   $('traceInput').textContent='A 输入 '+args.prompt+'，生成 '+args.outputs+(args.mix?'。B 输入 2，生成 2':'')+'。预填上限 '+args.chunk+'，总预算 '+run.budget+'，页长 '+run.block+'。'
+   $('traceCmd').textContent='python -m infra_lab journey '+Object.entries(args).map(([key,v])=>'--'+key+(v===true?'':' '+v)).join(' ')
+   show()
+ }
+ choose.value=String(initial)
+ choose.onchange=loadExample
+ slider.oninput=show
+ $('prevTurn').onclick=()=>{slider.stepDown();show()}
+ $('nextTurn').onclick=()=>{slider.stepUp();show()}
+ loadExample()
+}
+function sourceCard(item,task){
+ const link=x=>'<a class="source-name" target="_blank" rel="noopener noreferrer" href="'+x.url+'">'+x.name+' · '+x.symbol+' ↗</a>'
+ return '<section class="source-task"><div class="source-label"><strong>'+(item.week<23?'源码与实验':'复盘入口')+'</strong><a href="#b7-h'+item.section+'">源码导读 ↗</a></div><p>'+item.task+'</p>'+
+   '<div class="source-foot">'+[item,...item.links].map(link).join('')+'</div><code class="local-command">'+item.command+'</code><div class="reader-ref">本周参考　'+task+'</div></section>'
 }
 function week(n){
- currentW=n;const w=D.weeks[n-1],m=D.months[w.m]
+ currentW=n
+ const w=D.weeks[n-1],m=D.months[w.m]
  const mlist=D.months.map((m,i)=>['w'+pad(m.list[0]),m.title,'M'+pad(i+1)])
  const wlist=D.weeks.map(x=>['w'+pad(x.n),x.title,'W'+pad(x.n)])
- panel('按月阅读',mlist,'w'+pad(m.list[0]),'<b>三次关键验收</b><a href="#w13">W13　引擎开发</a><a href="#w22">W22　综合交付</a><a href="#w26">W26　试投判断</a><br><a href="#lab">首月实验</a><a href="#runtime">推理调度实验</a>',wlist)
+ panel('按月阅读',mlist,'w'+pad(m.list[0]),'<a href="#map">← 全部 26 周</a><br><b>阶段验收</b><a href="#w04">W04　请求回放</a><a href="#w08">W08　模型前向</a><a href="#w13">W13　引擎开发</a><a href="#w17">W17　算子调优</a><a href="#w22">W22　综合交付</a><a href="#w26">W26　试投判断</a><br><a href="#lab">可选语法热身</a><a href="#runtime">调度实验</a>',wlist)
  jump.value='w'+pad(n)
- const labels=['3 h · 编码','2 h · 原理','3 h · 实验','2 h · 复测','2 h · 变式']
- const rows=[...w.text.slice(0,3),w.retest,w.extra].slice(0,3+(pref.hours-8)/2)
- const test=n<=4?topLink('l'+n,'打开本周实验　→'):(n>=9&&n<=13?topLink('r'+(n===9?1:n===10?2:n===11?3:n===12?4:5),'进入调度实验　→'):(n>=23?topLink('s7-3','查看冲刺评分表　→'):''))
- main.innerHTML=hero('M'+pad(w.m+1)+'　/　W'+pad(m.list[0])+' – W'+pad(m.list[m.list.length-1]),m.heading)+`<div class="goal">${m.prompt}</div>${m.focus}${config(n)}
+ const action=n<=4?topLink('b1','首月工程说明　→'):(n>=9&&n<=13?topLink('r'+(n===9?1:n===10?2:n===11?3:n===12?4:5),'调度实验　→'):(n>=23?topLink('s7-3','冲刺评分表　→'):''))
+ const level=pref.hours===12?'常规周，完成主线和加深挑战':pref.hours===10?'核心周，优先项目与掌握标准':'忙周，复用外围实现，未通过的部分下周优先补测'
+ const row=(label,body)=>'<div class="work"><strong>'+label+'</strong><div>'+body+'</div></div>'
+ const traceWeeks={1:0,2:2,3:5,4:0,7:3,9:2,10:4,11:4,13:5,15:6,17:6}
+ const trace=Object.hasOwn(traceWeeks,n)?'<details class="request-demo"><summary>逐轮回放　·　从输入到 KV 和输出</summary><div id="replay"></div></details>':''
+ main.innerHTML=hero('M'+pad(w.m+1)+'　/　'+m.heading,'W'+pad(n)+'　'+w.title)+
+ `<div class="micro weekdate">${day(n)} 至 ${day(n,true)}　·　${pref.hours} 小时　·　${level}</div>
  <nav class="wkbar" aria-label="本月周次">${m.list.map(no=>topLink('w'+pad(no),'W'+pad(no),(no===n?'selected ':'')+(pref.done.includes(no)?'finish':''))).join('')}</nav>
- <section class="week"><h2>W${pad(n)}　${w.title}</h2>${rows.map((row,i)=>`<div class="work"><strong>${labels[i]}</strong><div>${row}</div></div>`).join('')}<div class="deliver"><strong>本周交付　·　计入原有工时</strong>${w.task}</div>${sourceCard(w.oss)}<details><summary>验收　做完后核对</summary>${w.text[3]}</details><div class="twocol"><label class="marked"><input type="checkbox" id="completed" ${pref.done.includes(n)?'checked':''}>我已独立完成本周验收</label>${test}</div>
- <div class="studyNote"><div class="head"><label for="weekNote"><strong>这周留下一条证据</strong></label>
+ <section class="week"><div class="weekgoal"><span class="over">本周任务　/　${w.grid[3]}</span>${w.goal}</div>
+ ${row('推理主线',w.engine)}${row('算子与系统',w.systems)}
+ <div class="deliver"><strong>掌握标准</strong>${w.mastery}</div>
+ <details class="opt" ${pref.hours===12?'open':''}><summary>加深挑战</summary>${w.challenge}</details>
+ ${trace}${n===21?'<details id="loadComparison"><summary>实测回放　·　缩小分块对短请求还有帮助吗？</summary><p class="micro">先想想 <a href="#w11">W11 的两请求实验</a>。这里换成持续到达的流量，目标是让更多请求在规定时间内完成。</p></details>':''}${sourceCard(w.oss,w.task)}
+ <div class="twocol"><label class="marked"><input type="checkbox" id="completed" ${pref.done.includes(n)?'checked':''}>我已独立通过本周验收</label>${action}</div>
+ <div class="studyNote"><div class="head"><label for="weekNote"><strong>保留一条验证记录</strong></label>
  <select id="level" aria-label="本周独立程度"><option value="-1">未评估</option><option value="0">0　还没能起步</option><option value="1">1　需要关键提示</option><option value="2">2　独立完成并验证</option><option value="3">3　能换条件复测</option></select></div>
  <textarea id="weekNote" rows="3" maxlength="400" placeholder="我独立写出了什么？哪个输入推翻了原判断？下次先测什么？"></textarea>
- <div class="tip">最多 400 字，本机保存并随进度导出。只记合成用例和个人学习记录，避免填写工作资料。</div></div></section>
- <div class="read"><span class="over">本月参考</span>${m.read}<p class="micro">8 小时做核心内容，10 小时加入复测，12 小时再练一种变式。</p></div><div class="footbar">${n===1?topLink('plan','←　成长规划'):topLink('w'+pad(n-1),'←　上周')}<span class="micro">第 ${n} 周 / 共 26 周</span>${n===26?topLink('s7-3','试投判断　→','prime'):topLink('w'+pad(n+1),'下周　→','prime')}</div>`+foot
+ <div class="tip">最多 400 字，保存在本机，可随进度导出。请使用合成用例，避免填写工作资料。</div></div></section>
+ <div class="footbar">${n===1?topLink('map','←　路线图'):topLink('w'+pad(n-1),'←　上周')}<a class="micro" href="#map">第 ${n} 周 / 共 26 周</a>${n===26?topLink('s7-3','试投判断　→','prime'):topLink('w'+pad(n+1),'下周　→','prime')}</div>
+ <div class="read"><span class="over">本月目标</span><p><strong>${m.prompt}</strong></p>${m.focus}${m.read}</div>${config(n)}`+foot
+ if(trace)replayPanel(traceWeeks[n])
+ if(n===21)sloPanel($('loadComparison'))
  wrapTables();tabs('weeks');bindPrefs(n)
 }
 function lab(rt=false){
@@ -310,9 +435,9 @@ function lab(rt=false){
  const parts=rt?D.rtSecs:D.labSecs,prefix=rt?'r':'l',key=rt?'runtime':'lab'
  const toc=[[key,rt?'调度实验':'起步实验','00'],...parts.map((s,i)=>[prefix+i,headings[i],pad(i+1)])]
  const codeLinks=D.codeFiles.filter(x=>rt===(x.p==='runtime_lab.py')).map(c=>`<div><a href="#${c.id}">${c.p}</a></div>`).join('')
- panel(rt?'引擎实验':'首月实验',toc,key,'<b>查看源码</b>'+codeLinks)
- const bar='<nav class="labbar">'+topLink('lab','W01–04　起步实验',rt?'':'selected')+topLink('runtime','W09–13　调度实验',rt?'selected':'')+'</nav>'
- const h=rt?hero('LAB　 /　 W09 – W13','谁先得到输出，谁最后完成？','用相同的请求比较四种调度现象'):hero('LAB　 /　 W01 – W04','从一个循环到一次系统诊断','只用 CPU 开始，逐步补齐 C++ 基础')
+ panel(rt?'引擎实验':'基础热身',toc,key,'<b>查看源码</b>'+codeLinks)
+ const bar='<nav class="labbar">'+topLink('lab','可选热身',rt?'':'selected')+topLink('runtime','W09–13　调度实验',rt?'selected':'')+'</nav>'
+ const h=rt?hero('LAB　 /　 W09 – W13','谁先得到输出，谁最后完成？','用相同的请求比较四种调度现象'):hero('LAB　 /　 W01 – W04','可选热身与调试练习','循环、容器、队列和系统诊断')
  main.innerHTML=bar+h+`<article>${rt?D.rtIntro:D.labIntro}${parts.map(x=>x.body).join('')}<h3>随附练习文件</h3><p class="micro">下面是只读快照。请在“起步实验”目录编辑自己的代码。</p>${codeLinks}</article>`+foot
  wrapTables()
 }
@@ -324,42 +449,60 @@ function code(k){
  $('src').textContent=f.src
  $('download').onclick=()=>{const b=URL.createObjectURL(new Blob([f.src],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=b;a.download=f.p.split('/').pop();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(b),1000)}
 }
-function sloPanel(){
+function sloPanel(host=null){
  const el=document.createElement('section')
  el.className='slo'
- el.innerHTML=`<div class="titleline"><strong>如果放宽首 token 目标，结论会变吗？</strong><button id="sloReset">恢复默认值</button></div>
- <div class="settings"><label>计划请求 / 秒<select id="rate"><option>40</option><option selected>160</option><option>480</option></select></label>
+ el.innerHTML=`<div class="titleline"><strong>延迟目标与达标吞吐</strong><button id="sloReset">恢复默认值</button></div>
+ <div class="settings"><label>对比变量<select id="sloMode"><option value="q">额外等候位</option><option value="chunk">预填分块上限</option></select></label>
+ <label>计划请求 / 秒<select id="rate"></select></label>
  <label>观察分组<select id="bucket"><option value="all">全部请求</option><option value="short">仅短请求</option><option value="long">仅长请求</option></select></label></div>
  <div class="knobs"><label>首 token · TTFT 上限<output id="ttftLimit" for="ttft"></output><input type="range" aria-label="TTFT 毫秒" min="5" max="250" step="5" id="ttft" value="40"></label>
  <label>首个之后 · TPOT 上限<output id="tpotLimit" for="tpot"></output><input type="range" aria-label="TPOT 毫秒" min="1" max="40" step="1" id="tpot" value="12"></label></div>
- <p class="caption">每秒达标请求数　·　每种设置重放 3 次，每次 1.2 秒，取中位数</p>
+ <p class="caption" id="sloUnit"></p>
  <div id="bars" class="compare" aria-live="polite"></div>
  <div class="verdict" id="sloConclusion"></div>
- <p class="caption">按本机保存的 18 组原始记录重算。条长相对于该到达率下该分组的计划请求量。右侧是达标吞吐，下面是三轮合计请求数。单输出请求不判 TPOT。调整目标不改变实际服务行为。</p>`
- const target=main.querySelector('article blockquote')
- target.after(el)
+ <p class="caption">本机 CPU 实测。条长相对于该组的计划到达量，下方为多次合计数。单输出请求只看首 token。调整目标只重算达标量。</p>`
+ if(host)host.append(el)
+ else main.querySelector('article blockquote').after(el)
  function update(){
     const rate=+$('rate').value,bucket=$('bucket').value,ttft=+$('ttft').value,tpot=+$('tpot').value
+    const field=$('sloMode').value,useChunk=field==='chunk'
+    const records=useChunk?D.chunks:D.sweeps
+    const label=useChunk?'分块上限 ':'等候位 '
     $('ttftLimit').value=ttft+' ms';$('tpotLimit').value=tpot+' ms'
     const max=rate*(bucket==='short'?0.75:bucket==='long'?0.25:1)
-    const results=[0,8].map(q=>{
-       const runs=D.sweeps.filter(s=>s.rate===rate&&s.q===q)
+    const results=(useChunk?[3,6]:[0,8]).map(level=>{
+       const runs=records.filter(s=>s.rate===rate&&s[field]===level)
        let sent=0,good=0
        const vals=runs.map(s=>{
          const n=s.values.filter(([b,t,p])=>(bucket==='all'||bucket===b)&&t<=ttft&&(p===null||p<=tpot)).length
          sent+=s.sent[bucket];good+=n
          return n*1000/s.window
        }).sort((a,b)=>a-b)
-       return {q,sent,good,v:vals[1],lo:vals[0],hi:vals[2]}
+       const mid=vals.length>>1
+       const med=(vals[(vals.length-1)>>1]+vals[mid])/2
+       return {level,sent,good,n:vals.length,v:med,lo:vals[0],hi:vals.at(-1)}
     })
-    $('bars').innerHTML=results.map(r=>'<div class="'+(r.q?'other':'')+'"><div class="barline"><span>等候位 '+r.q+'</span><div class="track" aria-hidden="true"><div class="fill" style="width:'+Math.min(100,r.v*100/max)+'%"></div></div><strong>'+r.v.toFixed(2)+'</strong></div><small>达标 '+r.good+' / 窗内发出 '+r.sent+'　·　范围 '+r.lo.toFixed(2)+'–'+r.hi.toFixed(2)+' 次/秒</small></div>').join('')
     const [a,b]=results
+    $('sloUnit').textContent=(useChunk?'固定 8 个额外等候位':'固定预填分块上限 4')+'　·　每组 '+a.n+' 次，每次 1.2 秒。取每秒达标请求数的中位数。'
+    $('bars').innerHTML=results.map((r,i)=>'<div class="'+(i?'other':'')+'"><div class="barline"><span>'+label+r.level+'</span><div class="track" aria-hidden="true"><div class="fill" style="width:'+Math.min(100,r.v*100/max)+'%"></div></div><strong>'+r.v.toFixed(2)+'</strong></div><small>达标 '+r.good+' / 窗内发出 '+r.sent+'　·　范围 '+r.lo.toFixed(2)+'–'+r.hi.toFixed(2)+' 次/秒</small></div>').join('')
     const gap=Math.abs(a.v-b.v)
-    $('sloConclusion').textContent=gap<.005?'当前门槛下，两种配置的达标吞吐中位数相同。可继续比较拒绝与排空。':('当前门槛下，'+(a.v>b.v?'0':'8')+' 个额外等候位的达标吞吐中位数高 '+gap.toFixed(2)+' 次/秒。')
+    $('sloConclusion').textContent=gap<.005?'当前门槛下，两种配置的达标吞吐中位数相同。可继续比较拒绝与排空。':('当前门槛下，'+label+(a.v>b.v?a:b).level+' 的达标吞吐中位数高 '+gap.toFixed(2)+' 次/秒。')
+ }
+ function setRates(preferred){
+    const rates=$('sloMode').value==='chunk'?[40,160]:[40,160,480]
+    $('rate').replaceChildren(...rates.map(rate=>new Option(String(rate),String(rate))))
+    $('rate').value=String(rates.includes(preferred)?preferred:160)
+    update()
  }
  for(const id of ['ttft','tpot','rate','bucket'])$(id).oninput=update
- $('sloReset').onclick=()=>{$('rate').value='160';$('bucket').value='all';$('ttft').value='40';$('tpot').value='12';update()}
- update()
+ $('sloMode').onchange=()=>setRates(+$('rate').value)
+ $('sloReset').onclick=()=>{
+    $('sloMode').value=host?'chunk':'q'
+    $('bucket').value=host?'short':'all'
+    $('ttft').value='40';$('tpot').value='12';setRates(160)
+ }
+ $('sloReset').onclick()
 }
 function prefixPanel(){
  const el=document.createElement('section')
@@ -408,22 +551,27 @@ function book(data,hash){
 }
 
 function route(){
- const h=location.hash.slice(1),wm=/^w(\d{1,2})$/.exec(h),n=wm?Number(wm[1]):0
+ const h=location.hash.slice(1)||'map',wm=/^w(\d{1,2})$/.exec(h),n=wm?Number(wm[1]):0
  const section=D.books.find(b=>b.key===h||b.sections.some(([key])=>key===h))
- const mode=section?'book':n>=1&&n<=26?'weeks':D.codeFiles.some(c=>c.id===h)?'code':h==='runtime'||/^r[0-5]$/.test(h)?'runtime':h==='lab'||/^l[0-5]$/.test(h)?'lab':'plan'
+ const mode=/^(?:map|stage[1-6])$/.test(h)?'map':section?'book':n>=1&&n<=26?'weeks':D.codeFiles.some(c=>c.id===h)?'code':h==='runtime'||/^r[0-5]$/.test(h)?'runtime':h==='lab'||/^l[0-5]$/.test(h)?'lab':'plan'
  if(mode!==active||mode==='weeks'||mode==='code'||(mode==='book'&&$('bookTab').dataset.current!==section.key)){
-    if(mode==='plan')plan();if(mode==='weeks')week(n);if(mode==='lab'||mode==='runtime')lab(mode==='runtime');if(mode==='code')code(h)
+    if(mode==='map')roadmap();if(mode==='plan')plan();if(mode==='weeks')week(n);if(mode==='lab'||mode==='runtime')lab(mode==='runtime');if(mode==='code')code(h)
     if(section){book(section,h);$('bookTab').dataset.current=section.key;$('bookTab').href='#'+section.key}
-    active=mode;tabs(mode==='code'||mode==='runtime'?'lab':mode)
+    active=mode;tabs(['lab','code','runtime'].includes(mode)?'book':mode)
     sub=[...main.querySelectorAll('h2[id],h3[id]')]
  }
- const el=/^(?:p[1-8]|[rl][0-5]|s\d-\d+|b[1-7]-h\d+)$/.test(h)?$(h):null
+ const el=/^(?:stage[1-6]|p[1-8]|[rl][0-5]|s\d-\d+|b[1-7]-h\d+)$/.test(h)?$(h):null
  if(el)el.scrollIntoView({block:'start'});else window.scrollTo(0,0)
- if(section)mark(h);else if(mode==='plan'||mode==='lab'||mode==='runtime')mark(el?h:mode)
- document.title=(section?section.label:mode==='weeks'?'W'+pad(n)+' · '+D.weeks[n-1].title:mode==='runtime'?'调度实验':mode==='lab'?'起步实验':mode==='code'?'实验代码':'职业成长规划')+'｜AI Infra 六个月'
+ if(section||mode==='map')mark(h);else if(mode==='plan'||mode==='lab'||mode==='runtime')mark(el?h:mode)
+ document.title=(mode==='map'?'学习路线':section?section.label:mode==='weeks'?'W'+pad(n)+' · '+D.weeks[n-1].title:mode==='runtime'?'调度实验':mode==='lab'?'起步实验':mode==='code'?'实验代码':'职业成长规划')+'｜AI Infra 六个月'
 }
 function sync(){
  lastScroll=0
+ if(active==='map'){
+   let current='map'
+   for(const el of sub){if(el.getBoundingClientRect().top>document.querySelector('header').getBoundingClientRect().bottom+56)break;current=el.id}
+   mark(current);return
+ }
  if(active==='book'){
    let name=$('bookTab').dataset.current
    const top=document.querySelector('header').getBoundingClientRect().bottom+48

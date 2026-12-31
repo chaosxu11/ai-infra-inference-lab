@@ -34,13 +34,18 @@ class SourceMapTests(unittest.TestCase):
             self.assertIn(w["command"], lines)
             self.assertIn(w["task"], lines)
             self.assertEqual(lines, list(oss.describe(self.data, str(i))))
+            self.assertTrue(w["also"])
+            for other in w["also"]:
+                self.assertNotEqual(other, w["ref"])
+                project, anchor = other.split(".")
+                self.assertIn(oss.link(self.p[project], anchor), lines)
         with self.assertRaises(ValueError):
             list(oss.describe(self.data, "W27"))
 
     def test_locks_and_descriptions(self):
         self.assertEqual(len(self.p), 11)
-        self.assertEqual(sum(len(p["files"]) for p in self.p.values()), 47)
-        self.assertEqual(sum(len(p["anchors"]) for p in self.p.values()), 51)
+        self.assertEqual(sum(len(p["files"]) for p in self.p.values()), 55)
+        self.assertEqual(sum(len(p["anchors"]) for p in self.p.values()), 66)
         for key, p in self.p.items():
             self.assertRegex(p["commit"], "^[a-f0-9]{40}$")
             self.assertTrue(p["license"] and p["focus"] and p["track"])

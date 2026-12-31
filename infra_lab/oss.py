@@ -33,7 +33,8 @@ def describe(data, query=None):
     if query is None:
         for key, p in projects.items():
             weeks = " ".join(
-                f"W{w['week']:02d}" for w in data["weeks"] if w["ref"].split(".")[0] == key
+                f"W{w['week']:02d}" for w in data["weeks"]
+                if any(ref.startswith(key + ".") for ref in [w["ref"], *w["also"]])
             )
             yield f"{key:9s} {p['name']} · {p['track']} · {weeks}"
             yield "          " + p["focus"]
@@ -47,8 +48,13 @@ def describe(data, query=None):
         yield f"W{week:02d}  {p['name']} · {p['anchors'][ref]['symbol']}"
         yield task["task"]
         yield link(p, ref)
+        for other in task["also"]:
+            name, anchor = other.split(".")
+            other_project = projects[name]
+            yield f"  → {other_project['name']} · {other_project['anchors'][anchor]['symbol']}"
+            yield link(other_project, anchor)
         yield task["command"]
-        yield f"练习说明见 docs/07-开源实战.md 第 {task['section']} 节。替换当周阅读或复测。"
+        yield f"从 26周实践手册.md 的 W{week:02d} 看项目任务。源码对照见 docs/07-开源实战.md 第 {task['section']} 节。"
     elif query in projects:
         p = projects[query]
         yield f"{p['name']} · {p['focus']}"

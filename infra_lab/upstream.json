@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-28",
+  "checked": "2026-12-31",
   "projects": {
     "llama": {
       "name": "llama.cpp",
@@ -106,7 +106,7 @@
       "repo": "GeeeekExplorer/nano-vllm",
       "commit": "bb823b3e06983d71485a8e1f23715ebd87d98ef8",
       "license": "MIT",
-      "focus": "短路径看一次准入和一次回收",
+      "focus": "从 generate 跟到调度、KV 写入、注意力与采样，再回到请求终态",
       "track": "主线",
       "files": {
         "LICENSE": "97648cbc67d6ed6a68ebc6a31b06c0741ff73a2abb13cc18abffd81f26cd5dd4",
@@ -115,7 +115,15 @@
         "nanovllm/engine/scheduler.py": "e7302942c967d50bb525384fa4a6e0de988d199490479d4f5965d4211bcdbd08",
         "nanovllm/engine/sequence.py": "d5bb5c522d22554b5c36de745150ec8b601827ee0388058404dcceef1ae8290d",
         "nanovllm/config.py": "bca5fddf17092e26d14075348965e46a3b707f5ad780b04b31f48e91bd38e98c",
-        "nanovllm/sampling_params.py": "1e5146d1a06f5230ab049df1ea24814a1d73ba52c3ad22af04bd0f1c6293e0c0"
+        "nanovllm/sampling_params.py": "1e5146d1a06f5230ab049df1ea24814a1d73ba52c3ad22af04bd0f1c6293e0c0",
+        "nanovllm/engine/model_runner.py": "2373c9daad7de3956905c9a0ec9d6b2e0a8d355a209162de8570507c5f419fd7",
+        "nanovllm/layers/attention.py": "00c2f52cd428bc2f82ff90ef8cbc96b0959a225daaeb035e9e0eaf63a85bfbba",
+        "nanovllm/models/qwen3.py": "6156b3477117094f657a6f609df3c051393a23cce1405af6b88dafddb49acd29",
+        "nanovllm/layers/layernorm.py": "a661fc4eeef736f29308c736da7d91cbc9d896d662c990a3f887dc6f6c8d7169",
+        "nanovllm/layers/linear.py": "9fe0d9917e15603d4af435591ba8b4c5f45b253ee1a825607061ca73d50470cf",
+        "nanovllm/layers/rotary_embedding.py": "82b59b6a5d32e3465c4c9207e690a7e9b5c38219357f1920fa05ff81f7ae3836",
+        "nanovllm/layers/sampler.py": "63a342a4ec02e846d5872d2906dc25ef5af1b7d66b85a63a6a88668f23543050",
+        "nanovllm/layers/embed_head.py": "e823fbd0a1eb9d64a90e93ade7d32f32235f0039bafc97d367d92a8ee06b3d0f"
       },
       "anchors": {
         "step": {
@@ -159,6 +167,96 @@
           "start": 4,
           "end": 11,
           "symbol": "SamplingParams"
+        },
+        "generate": {
+          "path": "nanovllm/engine/llm_engine.py",
+          "start": 43,
+          "end": 90,
+          "symbol": "LLMEngine.add_request / step / generate"
+        },
+        "state": {
+          "path": "nanovllm/engine/sequence.py",
+          "start": 14,
+          "end": 70,
+          "symbol": "Sequence · 初始化、计数与追加"
+        },
+        "alloc": {
+          "path": "nanovllm/engine/model_runner.py",
+          "start": 103,
+          "end": 119,
+          "symbol": "ModelRunner.allocate_kv_cache"
+        },
+        "pack": {
+          "path": "nanovllm/engine/model_runner.py",
+          "start": 120,
+          "end": 188,
+          "symbol": "ModelRunner.prepare_prefill / prepare_decode"
+        },
+        "run": {
+          "path": "nanovllm/engine/model_runner.py",
+          "start": 195,
+          "end": 220,
+          "symbol": "ModelRunner.run_model / run"
+        },
+        "graph": {
+          "path": "nanovllm/engine/model_runner.py",
+          "start": 222,
+          "end": 257,
+          "symbol": "ModelRunner.capture_cudagraph"
+        },
+        "store": {
+          "path": "nanovllm/layers/attention.py",
+          "start": 10,
+          "end": 40,
+          "symbol": "store_kvcache_kernel / store_kvcache"
+        },
+        "attn": {
+          "path": "nanovllm/layers/attention.py",
+          "start": 59,
+          "end": 75,
+          "symbol": "Attention.forward"
+        },
+        "qkv": {
+          "path": "nanovllm/models/qwen3.py",
+          "start": 72,
+          "end": 88,
+          "symbol": "Qwen3Attention.forward"
+        },
+        "layer": {
+          "path": "nanovllm/models/qwen3.py",
+          "start": 120,
+          "end": 159,
+          "symbol": "Qwen3DecoderLayer.forward"
+        },
+        "norm": {
+          "path": "nanovllm/layers/layernorm.py",
+          "start": 16,
+          "end": 50,
+          "symbol": "RMSNorm · rms_forward / add_rms_forward"
+        },
+        "tp": {
+          "path": "nanovllm/layers/linear.py",
+          "start": 96,
+          "end": 156,
+          "symbol": "QKVParallelLinear / RowParallelLinear"
+        },
+        "rope": {
+          "path": "nanovllm/layers/rotary_embedding.py",
+          "start": 6,
+          "end": 48,
+          "symbol": "apply_rotary_emb / RotaryEmbedding.forward"
+        },
+        "sample": {
+          "path": "nanovllm/layers/sampler.py",
+          "start": 5,
+          "end": 12,
+          "symbol": "Sampler.forward"
+        },
+        "head": {
+          "path": "nanovllm/layers/embed_head.py",
+          "start": 45,
+          "end": 66,
+          "symbol": "ParallelLMHead.forward"
         }
       }
     },
@@ -491,184 +589,285 @@
   "weeks": [
     {
       "week": 1,
-      "ref": "llama.batch",
-      "section": 2,
-      "task": "用三个 token 手推位置 7、8、9。标出循环上界和最后一行下标，先写完自己的最长段题。",
-      "command": "python 起步实验/lab.py check"
+      "ref": "nano.generate",
+      "also": [
+        "nano.post",
+        "nano.run"
+      ],
+      "section": 3,
+      "task": "追一次生成循环。标出部分预填、首次追加、再次解码和最终返回这四个时刻。",
+      "command": "python -m infra_lab journey"
     },
     {
       "week": 2,
-      "ref": "llama.append",
-      "section": 2,
-      "task": "让容量等于 3。对比第 4 次追加时的错误返回与你的覆盖策略，检查失败后长度。",
-      "command": "python cpp_lab.py w02"
+      "ref": "nano.state",
+      "also": [
+        "nano.pack",
+        "nano.store"
+      ],
+      "section": 3,
+      "task": "把逻辑长度、已算位置、待写槽位和已产生的 token 分开。比较页边界前后的状态。",
+      "command": "python -m infra_lab journey --prompt 4 --outputs 3 --block 4"
     },
     {
       "week": 3,
-      "ref": "nano.schedule",
+      "ref": "nano.pack",
+      "also": [
+        "nano.schedule",
+        "nano.head"
+      ],
       "section": 3,
-      "task": "只画 waiting 和 running 的出入口。说明一个双端队列为什么仍需要容量与关闭协议。",
-      "command": "python 起步实验/lab.py queue"
+      "task": "对两条不等长请求追踪打包顺序、累计长度、最后一行索引及哪个阶段在等。",
+      "command": "python -m infra_lab journey --mix --prompt 12 --outputs 2 --chunk 3"
     },
     {
       "week": 4,
-      "ref": "llama.timer",
-      "section": 2,
-      "task": "在预填和逐 token 循环中圈出同步位置，判断墙钟会不会漏掉排队中的工作。",
-      "command": "python 起步实验/lab.py diagnose"
+      "ref": "nano.run",
+      "also": [
+        "nano.sample",
+        "llama.timer"
+      ],
+      "section": 3,
+      "task": "标出一次前向、取最后一行、采样及结果回到主机的边界。指出一个会漏计等待的计时点。",
+      "command": "python -m infra_lab profile"
     },
     {
       "week": 5,
       "ref": "hf.norm",
+      "also": [
+        "nano.layer",
+        "nano.norm",
+        "ascend.host"
+      ],
       "section": 2,
-      "task": "标出最后一维和 dtype 转换。预测 [2,3] 输入的均方项形状，区分逐行与全局归约。",
+      "task": "对照残差、归一化和线性投影。检查累加精度与融合后应保留的中间结果。",
       "command": "python -m infra_lab math"
     },
     {
       "week": 6,
-      "ref": "hf.eager",
-      "section": 2,
-      "task": "画 KV 头如何分给 Q 头，沿 eager 路径标出遮罩和归一化的先后顺序。",
-      "command": "python -m practice w06"
+      "ref": "nano.attn",
+      "also": [
+        "hf.eager",
+        "nano.qkv"
+      ],
+      "section": 3,
+      "task": "比较变长预填与带缓存解码。手推每个 Q 头可读的 KV 头与位置，查清因果遮罩在哪里生效。",
+      "command": "python -m unittest tests.test_model"
     },
     {
       "week": 7,
       "ref": "hf.rotary",
+      "also": [
+        "nano.rope",
+        "hf.update"
+      ],
       "section": 2,
-      "task": "列出一个头的 8 个坐标如何配对，预测只转置 Q/K 时第一个出错位置。",
+      "task": "沿旋转、缓存写入和追加核对绝对位置。区分通道排列有误和缓存偏移有误。",
       "command": "python -m infra_lab model --chunk 3 --block 4"
     },
     {
       "week": 8,
       "ref": "llama.quant",
+      "also": [
+        "nano.sample",
+        "nano.head",
+        "ascend.rms"
+      ],
       "section": 2,
-      "task": "对比按块刻度与按张量刻度。给零行、离群值、恰好半整数各写一个检查。",
+      "task": "对比存储刻度、舍入与候选分布。固定贪心解码，定位量化后首处会改变决策的偏差。",
       "command": "python -m infra_lab math"
     },
     {
       "week": 9,
       "ref": "nano.blocks",
+      "also": [
+        "nano.alloc",
+        "nano.store"
+      ],
       "section": 3,
-      "task": "区分已命中、正在使用、可重新分配三种状态。一页引用从 2 减到 1 时谁能复用？",
-      "command": "python cpp_lab.py pool"
+      "task": "区分物理页、已绑定页、可分配页和已命中页。跟一次共享前缀退出后的引用变化。",
+      "command": "python -m infra_lab prefix"
     },
     {
       "week": 10,
-      "ref": "nano.step",
+      "ref": "nano.schedule",
+      "also": [
+        "nano.step",
+        "vllm.plan"
+      ],
       "section": 3,
-      "task": "按调用顺序追一轮请求，说明输出 token、状态变化分别发生在哪一步。",
-      "command": "python -m practice w10"
+      "task": "对比等待队首、正在运行的请求和预算。指出插入新请求时哪个解码步骤被推迟。",
+      "command": "python -m unittest tests.test_transfer.IntegrationTests.test_nano_traces_and_local_reexecution"
     },
     {
       "week": 11,
-      "ref": "nano.schedule",
-      "section": 3,
-      "task": "在已有解码时插入一个新预填，手推与本地策略相反的一次决策。",
-      "command": "python -m infra_lab engine --chunk 3"
+      "ref": "vllm.partial",
+      "also": [
+        "nano.schedule",
+        "nano.graph",
+        "ascend.runner"
+      ],
+      "section": 5,
+      "task": "核对部分预填时的进度和额度。分块改变了谁的等待，又会改变哪些执行形状？",
+      "command": "python -m infra_lab journey --mix --prompt 12 --outputs 2 --chunk 6"
     },
     {
       "week": 12,
       "ref": "vllm.abort_test",
+      "also": [
+        "vllm.end",
+        "vllm.free"
+      ],
       "section": 5,
-      "task": "固定同一请求，交换取消与接收完成的顺序。先预测请求表是否立即删项，再找对应断言。",
+      "task": "交换取消与接收完成的顺序，区分停止返回、移除请求和允许覆盖物理页。",
       "command": "python -m unittest tests.test_service.ServiceTests.test_cancel_during_native_compute_waits_for_owner"
     },
     {
       "week": 13,
       "ref": "sglang.match",
+      "also": [
+        "vllm.kv",
+        "sglang.evict"
+      ],
       "section": 4,
-      "task": "对同样的前 8 个 token，依次请求 8 个、9 个、另一命名空间的 9 个，预测各命中几页。",
-      "command": "python -m infra_lab prefix"
+      "task": "比较命中、复用和回收三种条件。重放整页、续写、分叉与命名空间隔离。",
+      "command": "python -m infra_lab prefix-sweep"
     },
     {
       "week": 14,
       "ref": "triton.matrix",
+      "also": [
+        "nano.graph",
+        "nano.run"
+      ],
       "section": 6,
-      "task": "只追程序编号到输出块的映射，解释哪一侧的输入块可能得到复用。",
+      "task": "从程序编号到 tile 复用估算字节量。标出图重放与动态回退，再核对实际瓶颈。",
       "command": "python -m infra_lab profile"
     },
     {
       "week": 15,
       "ref": "flash.state",
+      "also": [
+        "triton.attention",
+        "flash.cascade"
+      ],
       "section": 6,
-      "task": "在纸上合并两个最大值不同的块，再让右侧分片完全被遮住。核对合并前后的分母。",
-      "command": "python -m infra_lab split-kv --parts 5"
+      "task": "比较全量、逐页和分片注意力。在不同局部最大值及空分片下核对分母和加权和。",
+      "command": "python -m infra_lab journey --mix --parts 5"
     },
     {
       "week": 16,
       "ref": "ascend.kernel",
+      "also": [
+        "ascend.host",
+        "ascend.rms"
+      ],
       "section": 7,
-      "task": "圈出 GM 偏移、缓存队列和搬运长度。构造不能整除的形状，检查最后一核和最后一块。",
-      "command": "python -m practice w16"
+      "task": "对照主机切分、核内队列及尾块读写。用不对齐宽度检查路径，不把 Add 当成归约。",
+      "command": "python cpp_lab.py rowmax"
     },
     {
       "week": 17,
       "ref": "ascend.branch",
+      "also": [
+        "ascend.runner",
+        "ascend.execute"
+      ],
       "section": 7,
-      "task": "保持形状不变，只切换阶段或窗口。列出需要采集的分支证据、同步点和回退条件。",
+      "task": "核对实际 token、填充长度和后端选择，再追一次算子结果的下游消费者。",
       "command": "python -m infra_lab bench"
     },
     {
       "week": 18,
       "ref": "gloo.ring",
+      "also": [
+        "nano.tp",
+        "gloo.reduce"
+      ],
       "section": 8,
-      "task": "取 4 个 rank、10 个元素，画出 rank 0 的邻居和可能出现不满段的位置。",
-      "command": "python -m infra_lab parallel --late-ms 0"
+      "task": "沿两层投影找可以保留的分片及必须完成的通信。区分晚到与传输耗时。",
+      "command": "python -m infra_lab parallel --late-ms 35"
     },
     {
       "week": 19,
       "ref": "hf.expert",
+      "also": [
+        "lmcache.key"
+      ],
       "section": 8,
-      "task": "跟踪一个 token 的两个专家及还原顺序。区分门控权重、跨卡流量和专家放置。",
-      "command": "python -m practice w19"
+      "task": "按分发、局部计算、回传、加权还原跟踪一个 token，隔离路由偏斜与传输瓶颈。",
+      "command": "python -m infra_lab parallel --late-ms 0"
     },
     {
       "week": 20,
       "ref": "vllm.abort",
+      "also": [
+        "vllm.free"
+      ],
       "section": 5,
-      "task": "从输出处理到核心执行画两条取消路径，补一项晚到回调与同名新请求的检查。",
+      "task": "从输出端跟到调度核心的取消，核对慢读、在途计算、旧句柄与同名重试。",
       "command": "python -m infra_lab wire"
     },
     {
       "week": 21,
       "ref": "aiperf.itl",
+      "also": [
+        "aiperf.ttft",
+        "vllm.good"
+      ],
       "section": 9,
-      "task": "首块含 2 个 token、总共 5 个。对比知道与不知道首块大小时的延迟分母。",
-      "command": "python -m infra_lab.review"
+      "task": "用相同的事件重算首块、单请求平均间隔及达标吞吐。检查拒绝与窗末未完成的口径。",
+      "command": "python -m infra_lab.review results/chunks.json --bucket short"
     },
     {
       "week": 22,
       "ref": "lmcache.chain",
+      "also": [
+        "lmcache.key",
+        "aiperf.goodput"
+      ],
       "section": 8,
-      "task": "把命中量换成实传字节，列出跨副本搬运比本地重算慢的条件。",
-      "command": "python -m practice w22"
+      "task": "把命中量换成实传字节。估计何时重算更快，再检查热点恢复后是否真正排空。",
+      "command": "python -m infra_lab fault"
     },
     {
       "week": 23,
       "ref": "vllm.core",
+      "also": [
+        "ascend.branch"
+      ],
       "section": 10,
-      "task": "从以往笔记选一条已复核路径，分开写读过的源码和自己独立完成的改动。",
+      "task": "从已验证的引擎和算子改动中各选一个，分开本人实现、源码观察与团队结果。",
       "command": "python -m infra_lab.oss show vllm"
     },
     {
       "week": 24,
       "ref": "sglang.evict",
+      "also": [
+        "vllm.kv"
+      ],
       "section": 4,
-      "task": "把 LRU 题改成必须跳过仍受保护的叶子，说明普通键淘汰为何不够。",
+      "task": "把 LRU 题改成必须跳过受保护的叶子。说明怎么在容量吃紧时保住正确性。",
       "command": "python -m infra_lab prefix --pages 3"
     },
     {
       "week": 25,
       "ref": "triton.softmax",
+      "also": [
+        "ascend.rms"
+      ],
       "section": 6,
-      "task": "只在归约是短板时复查尾块。否则把这段时间给模拟 A 首个失分项。",
+      "task": "只在数值或设备路径是薄弱项时复核尾块。其余情况回到首次失分的技术环节。",
       "command": "python -m infra_lab split-kv --parts 7"
     },
     {
       "week": 26,
       "ref": "aiperf.goodput",
+      "also": [
+        "vllm.abort"
+      ],
       "section": 9,
-      "task": "用既有样本复算阈值变化，说明高取消率下哪些请求还在分母中。",
+      "task": "对高取消率服务辨认指标里的幸存者偏差。改变延迟门槛后重新判断发布条件。",
       "command": "python -m infra_lab.review --bucket long --ttft-ms 160"
     }
   ]

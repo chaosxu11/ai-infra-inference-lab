@@ -11,7 +11,7 @@ from collections.abc import Callable
 import math
 from time import perf_counter, sleep
 
-from .engine import Config, Engine, Request
+from .engine import Config, Engine, Request, plan_tokens
 from .kv import blocks_for, positive
 from .model import Decoder
 
@@ -69,11 +69,12 @@ class Service:
         config: Config = Config(),
         *,
         buffer: int = 8,
+        planner=plan_tokens,
         delay: Callable[[int], float] | None = None,
         observe: Callable[[str, str], None] | None = None,
     ):
         positive(buffer)
-        self.engine = Engine(model or Decoder(), config, observe=observe)
+        self.engine = Engine(model or Decoder(), config, planner=planner, observe=observe)
         self.buffer, self.delay = buffer, delay
         self._live: dict[str, Stream] = {}
         self._wake = asyncio.Event()
