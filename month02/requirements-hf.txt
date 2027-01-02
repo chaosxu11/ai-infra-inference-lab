@@ -1,0 +1,5 @@
+# Optional independent model check, no downloaded checkpoint or tokenizer.
+-r requirements.txt
+transformers==4.57.6
+# transformers imports tqdm.auto inside notebooks, which expects IProgress.
+ipywidgets==8.1.7

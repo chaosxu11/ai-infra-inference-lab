@@ -11,7 +11,7 @@
 | 阶段 | 月末独立成果 | 按周跳转 |
 | --- | --- | --- |
 | 第 1 个月 · C++ 与系统编程 | 可安全关闭的 C++ 线程池 | [W01](#w01)　[W02](#w02)　[W03](#w03)　[W04](#w04) |
-| 第 2 个月 · Transformer 与大模型推理原理 | 支持增量生成的两层小模型 | [W05](#w05)　[W06](#w06)　[W07](#w07)　[W08](#w08) |
+| [第 2 个月 · Transformer 与大模型推理原理](month02/README.md) | 支持增量生成的两层小模型 | [W05](#w05)　[W06](#w06)　[W07](#w07)　[W08](#w08) |
 | 第 3 个月 · Nano-vLLM 推理引擎 | 单机简化推理引擎 Mini-vLLM | [W09](#w09)　[W10](#w10)　[W11](#w11)　[W12](#w12)　[W13](#w13) |
 | 第 4 个月 · vLLM V1 与推理性能优化 | 分块预填对照实验与优化建议 | [W14](#w14)　[W15](#w15)　[W16](#w16)　[W17](#w17) |
 | 第 5 个月 · AI 芯片架构与 Ascend C 算子开发 | 行 Softmax 实现、精度与调优记录 | [W18](#w18)　[W19](#w19)　[W20](#w20)　[W21](#w21)　[W22](#w22) |
@@ -65,9 +65,13 @@
 
 用小尺寸随机权重，固定输入和贪心解码。重点看每层的形状和数值。随机模型生成的文本没有质量评估价值。
 
+**[第二个月课件与运行说明](month02/README.md)**　每周一份可直接阅读和运行的 Jupyter 课件，配套独立练习、自动验收和参考答案。只需 CPU。
+
 <a id="w05"></a>
 
 ### W05　张量、线性层与归一化　·　看懂一个模型层在算什么
+
+[课件与实验](month02/w05/lesson.ipynb)　·　[独立练习](month02/w05/exercise.py)
 
 - **学习重点**　理解矩阵乘法、广播、步幅、转置和连续存储。用简单线性层理解梯度，再读 RMSNorm、SwiGLU 与稳定 Softmax，弄清归约轴和累加精度。
 - **推荐阅读**　[PyTorch · 张量与操作](https://docs.pytorch.org/tutorials/beginner/basics/tensorqs_tutorial.html)　·　[LlamaRMSNorm · 均方归一化](https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/models/llama/modeling_llama.py#L53-L69)　｜　延伸阅读 [LlamaMLP · 门控与投影](https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/models/llama/modeling_llama.py#L143-L157)
@@ -77,6 +81,8 @@
 
 ### W06　因果注意力与 GQA　·　从单头注意力写到分组查询注意力
 
+[课件与实验](month02/w06/lesson.ipynb)　·　[独立练习](month02/w06/exercise.py)
+
 - **学习重点**　看懂 Q、K、V 的投影与拆头，沿缩放点积、因果掩码、Softmax、加权求和与输出投影追踪维度。比较 MHA、MQA 和 GQA 的头数、共享方式与缓存量。
 - **推荐阅读**　[图解 Transformer · 先看自注意力图](https://jalammar.github.io/illustrated-transformer/)　·　[LlamaAttention · 看分组与前向](https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/models/llama/modeling_llama.py#L159-L266)　｜　延伸阅读 [GQA 论文 · 看多种头分组示意图](https://arxiv.org/abs/2305.13245)
 - **本周验收**　实现支持 4 个查询头、2 个 KV 头的因果注意力。能说清每个查询头读哪组 K/V。修改最后一个输入，前面位置的输出保持不变。
@@ -85,6 +91,8 @@
 
 ### W07　RoPE 与增量 KV Cache　·　让新 token 正确复用历史信息
 
+[课件与实验](month02/w07/lesson.ipynb)　·　[独立练习](month02/w07/exercise.py)
+
 - **学习重点**　掌握位置旋转如何作用于 Q、K，区分绝对位置、缓存长度和本轮输入长度。理解有历史时因果掩码为何不再是方阵，按层数、KV 头数、头维和精度估算缓存字节数。
 - **推荐阅读**　[Hugging Face · 缓存原理与位置](https://huggingface.co/docs/transformers/en/cache_explanation)　·　[Llama · RoPE 配对及旋转](https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/models/llama/modeling_llama.py#L109-L140)　｜　延伸阅读 [DynamicLayer · 缓存追加](https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/cache_utils.py#L98-L124)
 - **本周验收**　实现带连续缓存的增量注意力。已有 5 个位置，再输入 3 个时，三行分别能看见 6、7、8 个键。对比全量和分块输出，能定位一次位置偏移错误。
@@ -92,6 +100,8 @@
 <a id="w08"></a>
 
 ### W08　完整的自回归模型　·　完成可以生成的小型 Llama
+
+[课件与实验](month02/w08/lesson.ipynb)　·　[独立练习](month02/w08/exercise.py)
 
 - **学习重点**　把词嵌入、两层解码器、残差、最终归一化和词表投影连起来。区分整段预填与单步解码，掌握贪心选择、结束标记和最大输出长度。
 - **推荐阅读**　[LlamaDecoderLayer · 残差顺序](https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/models/llama/modeling_llama.py#L268-L313)　·　[LlamaModel 到 LlamaForCausalLM](https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/models/llama/modeling_llama.py#L334-L485)
