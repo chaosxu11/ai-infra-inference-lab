@@ -1,2 +1,0 @@
-# Python 3.10+. The introductory Python exercises need no packages.
-numpy>=1.24,<3
